@@ -1,0 +1,37 @@
+name: sync map-challenge-lazy
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sync-map-lazy.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download bundle
+        run: |
+          curl -fsSL --retry 3 -o /tmp/bundle.zip "https://aka.doubaocdn.com/s/QgPUphjVz1"
+          rm -rf map-challenge-lazy
+          mkdir -p map-challenge-lazy
+          unzip -q /tmp/bundle.zip -d map-challenge-lazy
+          echo "--- files ---"
+          ls -la map-challenge-lazy
+          du -sh map-challenge-lazy
+
+      - name: Commit
+        run: |
+          git config user.name "sync-bot"
+          git config user.email "sync-bot@users.noreply.github.com"
+          git add -A map-challenge-lazy
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "sync map-challenge-lazy $(date -u +%FT%TZ)"
+          git push
