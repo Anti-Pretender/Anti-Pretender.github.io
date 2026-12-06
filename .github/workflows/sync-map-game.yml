@@ -1,0 +1,33 @@
+name: sync-map-game
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-map-game
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch game html
+        run: |
+          mkdir -p map-challenge
+          curl -fsSL --retry 3 -o map-challenge/index.html "https://aka.doubaocdn.com/s/aXDo3BQJEy"
+          test -s map-challenge/index.html
+          ls -l map-challenge/index.html
+      - name: Commit game
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A map-challenge
+          git diff --cached --quiet && echo "no change" && exit 0
+          git commit -m "chore: sync map-challenge game"
+          git push
