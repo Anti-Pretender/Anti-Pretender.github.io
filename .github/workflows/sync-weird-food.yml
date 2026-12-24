@@ -1,0 +1,36 @@
+name: sync-weird-food
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sync-weird-food.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-weird-food
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch weird food atlas
+        run: |
+          mkdir -p weird-food
+          curl -fsSL --retry 3 -o weird-food/index.html "https://aka.doubaocdn.com/s/jZtFpZ6bBE"
+          test -s weird-food/index.html
+          ls -lh weird-food/index.html
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A weird-food/index.html
+          git diff --cached --quiet && echo "no change" && exit 0
+          git commit -m "chore: sync weird food atlas"
+          git push
