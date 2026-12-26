@@ -6,6 +6,7 @@
 <title>My Little World — Henry 的网页作品</title>
 <meta name="description" content="Henry 的网页作品门厅。八个真实运行的网页，每个方框都是一个可以接手的小世界。">
 <meta name="theme-color" content="#0C1210">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230C1210'/%3E%3Crect x='17' y='17' width='30' height='30' rx='7' fill='%23DFFF63'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:"Fraunces";font-style:normal;font-weight:600;font-display:swap;src:url("https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5.0.0/files/fraunces-latin-600-normal.woff2") format("woff2")}
 @font-face{font-family:"Fraunces";font-style:normal;font-weight:900;font-display:swap;src:url("https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5.0.0/files/fraunces-latin-900-normal.woff2") format("woff2")}
@@ -754,7 +755,7 @@ button{font:inherit}
           scrollToY(0, false);
           if (!(await wait(1900))) return;
           clickByText(getDoc(card), '.chip', '虚构');
-          if (!(await wait(2000))) return;
+          if (!(await wait(2300))) return;
           clickByText(getDoc(card), '.chip', '全部');
           if (!(await wait(1600))) return;
           scrollToY(280, true);
@@ -902,19 +903,26 @@ button{font:inherit}
     if (seq !== card._loadSeq) return;
     var attempts = parseInt(card.dataset.attempts || '0', 10) + 1;
     card.dataset.attempts = String(attempts);
-    if (attempts <= 2){
+    clearTimeout(card._retryTimer);
+    if (attempts <= 3){
       card.dataset.state = 'retrying';
       setFlag(card, '重新接通');
       setLoadingText(card, '再接通一次…');
-      clearTimeout(card._retryTimer);
       card._retryTimer = setTimeout(function(){
         if (card.dataset.near !== '1' || card.dataset.state !== 'retrying') return;
         card.dataset.state = 'idle';
         queueLoad(card, false);
-      }, 1300 * attempts);
+      }, 1200 * attempts);
     } else {
       card.dataset.state = 'error';
       setFlag(card, '暂时离线');
+      card._retryTimer = setTimeout(function(){
+        if (card.dataset.near === '1' && card.dataset.state === 'error'){
+          card.dataset.attempts = '0';
+          card.dataset.state = 'idle';
+          queueLoad(card, false);
+        }
+      }, 18000);
     }
   }
 
@@ -926,7 +934,10 @@ button{font:inherit}
       card.dataset.state = 'loading';
       setFlag(card, '正在接通');
       setLoadingText(card, '正在接通这个窗口…');
-      frame.src = frame.dataset.src;
+      var attemptCount = parseInt(card.dataset.attempts || '0', 10);
+      var targetUrl = frame.dataset.src;
+      if (attemptCount > 0) targetUrl += (targetUrl.indexOf('?') >= 0 ? '&' : '?') + '_mlw=' + Date.now();
+      frame.src = targetUrl;
 
       var finished = false;
       var timer = null;
@@ -1078,6 +1089,7 @@ button{font:inherit}
     }
     if (retry){
       retry.addEventListener('click', function(){
+        clearTimeout(card._retryTimer);
         card.dataset.attempts = '0';
         card.dataset.state = 'idle';
         queueLoad(card, true);
