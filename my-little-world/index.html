@@ -694,11 +694,11 @@ button{font:inherit}
           var answered = false;
           try {
             answered = getWin(card).eval(
-              "(function(){try{" +
-              "if(typeof hitEls!=='undefined'&&typeof order!=='undefined'&&typeof cur!=='undefined'&&cur<order.length){" +
-              "var el=hitEls[order[cur]];if(!el)return false;" +
-              "el.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}));return true;" +
-              "}catch(e){}return false;})()"
+              "(function(){ try { " +
+              "if (typeof hitEls==='undefined'||typeof order==='undefined'||typeof cur==='undefined'||cur>=order.length) return false; " +
+              "var el=hitEls[order[cur]]; if(!el) return false; " +
+              "el.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true})); return true; " +
+              "} catch(err) { return false; } })()"
             );
           } catch(e){}
           if (answered) rounds++;
