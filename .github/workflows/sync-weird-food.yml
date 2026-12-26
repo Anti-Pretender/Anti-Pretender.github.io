@@ -23,7 +23,7 @@ jobs:
       - name: Fetch weird food atlas
         run: |
           mkdir -p weird-food
-          curl -fsSL --retry 3 -o weird-food/index.html "https://aka.doubaocdn.com/s/cXUlPQ3Ek7"
+          curl -fsSL --retry 3 -o weird-food/index.html "https://aka.doubaocdn.com/s/Fnx9t78fLM"
           test -s weird-food/index.html
           ls -lh weird-food/index.html
       - name: Commit
@@ -32,5 +32,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A weird-food/index.html
           git diff --cached --quiet && echo "no change" && exit 0
-          git commit -m "chore: sync weird food atlas (disgust-first ranking)"
+          git commit -m "chore: sync weird food atlas (v8 calibrated ranking)"
           git push
