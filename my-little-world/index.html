@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>My Little World — Henry 的网页作品</title>
-<meta name="description" content="Henry 的网页作品门厅。八个真实运行的网页，每个方框都是一个可以接手的小世界。">
+<meta name="description" content="Henry 的网页作品门厅。八个网页，每个方框里是一段实机录屏，点一下直接进入。">
 <meta name="theme-color" content="#0C1210">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230C1210'/%3E%3Crect x='17' y='17' width='30' height='30' rx='7' fill='%23DFFF63'/%3E%3C/svg%3E">
 <style>
@@ -145,104 +145,44 @@ button{font:inherit}
 .world{min-width:0;--accent:#DFFF63;--accent-ink:#0C1210}
 
 .screen{
-  position:relative;width:100%;aspect-ratio:1/1;
+  position:relative;display:block;width:100%;aspect-ratio:1/1;
   border:2px solid var(--accent);border-radius:var(--radius);
-  overflow:hidden;background:#111713;
+  overflow:hidden;background:#111713;text-decoration:none;color:inherit;
   box-shadow:0 28px 70px -34px rgba(0,0,0,.9);
-  transition:transform .35s cubic-bezier(.2,.8,.2,1);
-  isolation:isolate;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease;
+  isolation:isolate;cursor:pointer;
 }
-.world:hover .screen{transform:translateY(-5px)}
-.screen iframe{
-  position:absolute;left:0;top:0;width:900px;height:900px;
-  border:0;display:block;background:#fff;
-  transform-origin:0 0;transform:scale(var(--s,.62));
-  pointer-events:none;
+.world:hover .screen,.screen:focus-visible{transform:translateY(-5px);box-shadow:0 34px 80px -30px rgba(0,0,0,.95)}
+.screen video{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+  background:#111713;pointer-events:none;
+  transition:transform .7s cubic-bezier(.2,.8,.2,1);
 }
-.world[data-state="taken"] .screen iframe{pointer-events:auto}
+.world:hover .screen video{transform:scale(1.03)}
 
-.screen-loading{
-  position:absolute;inset:0;z-index:4;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
-  padding:24px;text-align:center;
-  background:radial-gradient(circle at 50% 44%,#1A241E 0%,#101612 72%);
-  color:var(--muted);font-size:13px;
-  transition:opacity .35s ease,visibility .35s ease;
-}
-.loading-ring{
-  width:26px;height:26px;border-radius:50%;
-  border:1.5px solid var(--accent);border-top-color:transparent;
-  animation:spin 1.05s linear infinite;
-}
-@keyframes spin{to{transform:rotate(360deg)}}
-
-.screen-fallback{
-  position:absolute;inset:0;z-index:9;
-  display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;
-  padding:26px;text-align:center;background:#101612;color:var(--muted);
-}
-.screen-fallback p{margin:0;font-size:14px;max-width:28ch}
-.screen-fallback small{font-size:12px;color:var(--dim)}
-.retry-btn{
-  appearance:none;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);
-  border-radius:999px;padding:10px 18px;font-size:13px;font-weight:700;cursor:pointer;
-  transition:transform .2s ease,background-color .2s ease;
-}
-.retry-btn:hover{transform:translateY(-2px);background:var(--paper)}
-
-.live-flag{
-  position:absolute;left:14px;top:14px;z-index:7;
-  display:inline-flex;align-items:center;gap:8px;
-  padding:7px 11px;border-radius:999px;
-  border:1px solid rgba(244,239,228,.22);
+.enter-text{
+  position:absolute;left:14px;bottom:14px;z-index:5;
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 13px;border-radius:999px;
   background:rgba(10,15,13,.84);backdrop-filter:blur(10px);
-  color:var(--paper);font-size:11.5px;font-weight:600;line-height:1.2;letter-spacing:.01em;
+  border:1px solid rgba(244,239,228,.22);
+  color:var(--paper);font-size:12px;font-weight:600;line-height:1.2;
+  opacity:0;transform:translateY(6px);
+  transition:opacity .25s ease,transform .25s ease;
   pointer-events:none;
 }
-.live-flag i{display:block;width:7px;height:7px;border-radius:2px;background:var(--accent);flex:0 0 auto;opacity:.55}
-.world[data-state="live"] .live-flag i{opacity:1;animation:pulse 1.7s ease-in-out infinite}
-.world[data-state="error"] .live-flag i{background:var(--tomato);opacity:1}
-@keyframes pulse{50%{opacity:.25}}
-
-.screen-shield{
-  position:absolute;inset:0;z-index:6;width:100%;height:100%;
-  display:flex;align-items:flex-end;justify-content:center;
-  padding:16px;border:0;background:transparent;cursor:pointer;
-  opacity:0;visibility:hidden;pointer-events:none;
-  transition:opacity .25s ease,visibility .25s ease;
+.world:hover .enter-text,.screen:focus-visible .enter-text{opacity:1;transform:none}
+.go-dot{
+  position:absolute;right:14px;bottom:14px;z-index:5;
+  width:40px;height:40px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--accent);color:var(--accent-ink);
+  font-size:18px;font-weight:800;line-height:1;
+  box-shadow:0 10px 24px -10px rgba(0,0,0,.7);
+  transition:transform .25s cubic-bezier(.2,.8,.2,1);
+  pointer-events:none;
 }
-.world[data-state="live"] .screen-shield{opacity:1;visibility:visible;pointer-events:auto}
-.screen-shield:hover .takeover-hint,
-.screen-shield:focus-visible .takeover-hint{
-  background:var(--accent);color:var(--accent-ink);border-color:transparent;transform:translateY(-3px);
-}
-.takeover-hint{
-  display:inline-block;max-width:90%;
-  padding:9px 15px;border-radius:999px;
-  border:1px solid rgba(244,239,228,.28);
-  background:rgba(10,15,13,.86);backdrop-filter:blur(10px);
-  color:var(--paper);font-size:12.5px;font-weight:600;line-height:1.35;
-  transition:transform .25s cubic-bezier(.2,.8,.2,1),background-color .2s ease,color .2s ease,border-color .2s ease;
-}
-
-.release-btn{
-  position:absolute;right:14px;top:14px;z-index:8;
-  display:none;align-items:center;justify-content:center;
-  padding:8px 12px;border-radius:999px;
-  border:1px solid rgba(244,239,228,.3);
-  background:rgba(10,15,13,.88);backdrop-filter:blur(10px);
-  color:var(--paper);font-size:12px;font-weight:600;line-height:1.2;cursor:pointer;
-  transition:transform .2s ease,background-color .2s ease,color .2s ease;
-}
-.world[data-state="taken"] .release-btn{display:inline-flex}
-.release-btn:hover{background:var(--accent);color:var(--accent-ink);border-color:transparent;transform:translateY(-2px)}
-
-.world[data-state="live"] .screen-loading,
-.world[data-state="taken"] .screen-loading,
-.world[data-state="error"] .screen-loading{
-  opacity:0;visibility:hidden;pointer-events:none;
-}
-.world[data-state="error"] .screen-fallback{display:flex}
+.world:hover .go-dot{transform:translateY(-3px) scale(1.07)}
 
 .caption{padding-top:17px}
 .cap-top{display:flex;align-items:baseline;gap:11px;min-width:0}
@@ -256,6 +196,8 @@ button{font:inherit}
   font-size:clamp(1.32rem,1.9vw,1.68rem);
   line-height:1.25;letter-spacing:-.025em;color:var(--paper);
 }
+.cap-top h2 a{text-decoration:none;color:inherit}
+.cap-top h2 a:hover{color:var(--accent)}
 .cap-top .kind{
   margin-left:auto;flex:0 0 auto;
   font-size:12px;color:var(--dim);white-space:nowrap;
@@ -304,10 +246,8 @@ button{font:inherit}
   .grid-head{font-size:12px}
   .grid-head span:last-child{display:none}
   .screen{border-radius:18px}
-  .live-flag{left:11px;top:11px;padding:6px 9px;font-size:10.5px}
-  .release-btn{right:11px;top:11px}
-  .screen-shield{padding:12px}
-  .takeover-hint{font-size:11.5px;padding:8px 12px}
+  .go-dot{right:11px;bottom:11px;width:36px;height:36px;font-size:16px}
+  .enter-text{display:none}
   .cap-top{flex-wrap:wrap;gap:6px 10px}
   .cap-top .kind{margin-left:0;font-size:11.5px}
   .footer{padding-bottom:32px}
@@ -317,7 +257,7 @@ button{font:inherit}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   .world:hover .screen{transform:none}
-  .screen-shield:hover .takeover-hint{transform:none}
+  .world:hover .screen video{transform:none}
 }
 </style>
 </head>
@@ -339,10 +279,10 @@ button{font:inherit}
     </div>
     <div class="hero-copy">
       <p class="lede">八个网页，八个正在运转的小世界。</p>
-      <p class="body">每个方框里都是实机页面，会动，也会回应你。等几秒看它自己演示；想自己上手，点一下方框就能接管。</p>
+      <p class="body">每个方框里都是一段实机录屏，看几秒就知道它长什么样、怎么玩。想看完整的，点一下方框，直接进入那个网站。</p>
       <div class="hero-actions">
         <a class="hero-cta" href="#worlds">开始逛</a>
-        <span class="hero-note">8 个作品 / 全部实机运行</span>
+        <span class="hero-note">8 个作品 / 每格一段实机录屏</span>
       </div>
     </div>
   </div>
@@ -351,168 +291,112 @@ button{font:inherit}
 <main class="wrap">
   <div class="grid-head" id="worlds">
     <span><strong>八个窗口</strong>，从左到右，从上到下</span>
-    <span>点方框接管，点“打开原站”进完整页面</span>
+    <span>每格实机录屏 · 点方框直接进入原站</span>
   </div>
 
   <div class="worlds">
 
-    <article class="world" data-world="map-quiz" data-state="idle" style="--accent:#7C9BFF">
-      <div class="screen" aria-label="地图挑战实机预览">
-        <iframe data-src="https://anti-pretender.github.io/map-quiz/sz.html" title="地图挑战实机预览"></iframe>
-        <div class="screen-loading"><span class="loading-ring" aria-hidden="true"></span><span>正在接通这个窗口…</span></div>
-        <div class="screen-fallback">
-          <p>这个窗口暂时没接通，可能是 GitHub Pages 打了个盹。</p>
-          <small>也可以直接打开原站看</small>
-          <button class="retry-btn" type="button">重新接通</button>
-        </div>
-        <div class="live-flag"><i aria-hidden="true"></i><span>正在接通</span></div>
-        <button class="screen-shield" type="button" aria-label="接管地图挑战窗口"><span class="takeover-hint">点一下，接管这个窗口</span></button>
-        <button class="release-btn" type="button">交还演示</button>
-      </div>
+    <article class="world" style="--accent:#7C9BFF">
+      <a class="screen" href="https://anti-pretender.github.io/map-quiz/" target="_blank" rel="noopener" aria-label="进入地图挑战">
+        <video muted loop playsinline autoplay preload="metadata" poster="videos/mapquiz.jpg" aria-hidden="true"><source src="videos/mapquiz.mp4" type="video/mp4"></video>
+        <span class="enter-text">点一下，进入地图挑战</span>
+        <span class="go-dot" aria-hidden="true">↗</span>
+      </a>
       <div class="caption">
-        <div class="cap-top"><span class="num">01</span><h2>地图挑战</h2><span class="kind">游戏</span></div>
+        <div class="cap-top"><span class="num">01</span><h2><a href="https://anti-pretender.github.io/map-quiz/" target="_blank" rel="noopener">地图挑战</a></h2><span class="kind">游戏</span></div>
         <p class="desc">在空白行政区里点出题目说的地方。从深圳 11 区到全世界的 377 张地图。</p>
-        <div class="cap-bottom"><span class="detail">377 张地图</span><a class="open-link" href="https://anti-pretender.github.io/map-quiz/" target="_blank" rel="noopener">打开原站</a></div>
+        <div class="cap-bottom"><span class="detail">377 张地图</span><a class="open-link" href="https://anti-pretender.github.io/map-quiz/" target="_blank" rel="noopener">进入网站 ↗</a></div>
       </div>
     </article>
 
-    <article class="world" data-world="tangent" data-state="idle" style="--accent:#FF654D">
-      <div class="screen" aria-label="TANGENT 杂志实机预览">
-        <iframe data-src="https://anti-pretender.github.io/tangent/" title="TANGENT 个人杂志实机预览"></iframe>
-        <div class="screen-loading"><span class="loading-ring" aria-hidden="true"></span><span>正在接通这个窗口…</span></div>
-        <div class="screen-fallback">
-          <p>这个窗口暂时没接通，可能是 GitHub Pages 打了个盹。</p>
-          <small>也可以直接打开原站看</small>
-          <button class="retry-btn" type="button">重新接通</button>
-        </div>
-        <div class="live-flag"><i aria-hidden="true"></i><span>正在接通</span></div>
-        <button class="screen-shield" type="button" aria-label="接管 TANGENT 窗口"><span class="takeover-hint">点一下，接管这个窗口</span></button>
-        <button class="release-btn" type="button">交还演示</button>
-      </div>
+    <article class="world" style="--accent:#FF654D">
+      <a class="screen" href="https://anti-pretender.github.io/tangent/" target="_blank" rel="noopener" aria-label="进入 TANGENT">
+        <video muted loop playsinline autoplay preload="metadata" poster="videos/tangent.jpg" aria-hidden="true"><source src="videos/tangent.mp4" type="video/mp4"></video>
+        <span class="enter-text">点一下，进入 TANGENT</span>
+        <span class="go-dot" aria-hidden="true">↗</span>
+      </a>
       <div class="caption">
-        <div class="cap-top"><span class="num">02</span><h2>TANGENT</h2><span class="kind">个人杂志</span></div>
+        <div class="cap-top"><span class="num">02</span><h2><a href="https://anti-pretender.github.io/tangent/" target="_blank" rel="noopener">TANGENT</a></h2><span class="kind">个人杂志</span></div>
         <p class="desc">人口、地理、医学与科学证据的长篇调查，11 篇文章，慢慢读。</p>
-        <div class="cap-bottom"><span class="detail">11 篇长文</span><a class="open-link" href="https://anti-pretender.github.io/tangent/" target="_blank" rel="noopener">打开原站</a></div>
+        <div class="cap-bottom"><span class="detail">11 篇长文</span><a class="open-link" href="https://anti-pretender.github.io/tangent/" target="_blank" rel="noopener">进入网站 ↗</a></div>
       </div>
     </article>
 
-    <article class="world" data-world="atlas" data-state="idle" style="--accent:#E8A83E">
-      <div class="screen" aria-label="一轴四千年实机预览">
-        <iframe data-src="https://anti-pretender.github.io/atlas-history/" title="一轴 · 四千年历史图解实机预览"></iframe>
-        <div class="screen-loading"><span class="loading-ring" aria-hidden="true"></span><span>正在接通这个窗口…</span></div>
-        <div class="screen-fallback">
-          <p>这个窗口暂时没接通，可能是 GitHub Pages 打了个盹。</p>
-          <small>也可以直接打开原站看</small>
-          <button class="retry-btn" type="button">重新接通</button>
-        </div>
-        <div class="live-flag"><i aria-hidden="true"></i><span>正在接通</span></div>
-        <button class="screen-shield" type="button" aria-label="接管一轴四千年窗口"><span class="takeover-hint">点一下，接管这个窗口</span></button>
-        <button class="release-btn" type="button">交还演示</button>
-      </div>
+    <article class="world" style="--accent:#E8A83E">
+      <a class="screen" href="https://anti-pretender.github.io/atlas-history/" target="_blank" rel="noopener" aria-label="进入一轴 · 四千年">
+        <video muted loop playsinline autoplay preload="metadata" poster="videos/atlas.jpg" aria-hidden="true"><source src="videos/atlas.mp4" type="video/mp4"></video>
+        <span class="enter-text">点一下，进入一轴 · 四千年</span>
+        <span class="go-dot" aria-hidden="true">↗</span>
+      </a>
       <div class="caption">
-        <div class="cap-top"><span class="num">03</span><h2>一轴 · 四千年</h2><span class="kind">历史图解</span></div>
+        <div class="cap-top"><span class="num">03</span><h2><a href="https://anti-pretender.github.io/atlas-history/" target="_blank" rel="noopener">一轴 · 四千年</a></h2><span class="kind">历史图解</span></div>
         <p class="desc">从夏到 2026，一条垂直时间轴串起中国与西方文明。26 册分卷，外加 1 卷西方通轴。</p>
-        <div class="cap-bottom"><span class="detail">27 册图解</span><a class="open-link" href="https://anti-pretender.github.io/atlas-history/" target="_blank" rel="noopener">打开原站</a></div>
+        <div class="cap-bottom"><span class="detail">27 册图解</span><a class="open-link" href="https://anti-pretender.github.io/atlas-history/" target="_blank" rel="noopener">进入网站 ↗</a></div>
       </div>
     </article>
 
-    <article class="world" data-world="ebooks" data-state="idle" style="--accent:#FFA5BC">
-      <div class="screen" aria-label="Henry 的书架实机预览">
-        <iframe data-src="https://anti-pretender.github.io/ebooks/" title="Henry 的电子书库实机预览"></iframe>
-        <div class="screen-loading"><span class="loading-ring" aria-hidden="true"></span><span>正在接通这个窗口…</span></div>
-        <div class="screen-fallback">
-          <p>这个窗口暂时没接通，可能是 GitHub Pages 打了个盹。</p>
-          <small>也可以直接打开原站看</small>
-          <button class="retry-btn" type="button">重新接通</button>
-        </div>
-        <div class="live-flag"><i aria-hidden="true"></i><span>正在接通</span></div>
-        <button class="screen-shield" type="button" aria-label="接管电子书库窗口"><span class="takeover-hint">点一下，接管这个窗口</span></button>
-        <button class="release-btn" type="button">交还演示</button>
-      </div>
+    <article class="world" style="--accent:#FFA5BC">
+      <a class="screen" href="https://anti-pretender.github.io/ebooks/" target="_blank" rel="noopener" aria-label="进入 Henry 的书架">
+        <video muted loop playsinline autoplay preload="metadata" poster="videos/ebooks.jpg" aria-hidden="true"><source src="videos/ebooks.mp4" type="video/mp4"></video>
+        <span class="enter-text">点一下，进入 Henry 的书架</span>
+        <span class="go-dot" aria-hidden="true">↗</span>
+      </a>
       <div class="caption">
-        <div class="cap-top"><span class="num">04</span><h2>Henry 的书架</h2><span class="kind">电子书库</span></div>
+        <div class="cap-top"><span class="num">04</span><h2><a href="https://anti-pretender.github.io/ebooks/" target="_blank" rel="noopener">Henry 的书架</a></h2><span class="kind">电子书库</span></div>
         <p class="desc">34 本藏书的封面墙，支持 PDF 在线阅读、搜索、分类与阅读进度。</p>
-        <div class="cap-bottom"><span class="detail">34 本书</span><a class="open-link" href="https://anti-pretender.github.io/ebooks/" target="_blank" rel="noopener">打开原站</a></div>
+        <div class="cap-bottom"><span class="detail">34 本书</span><a class="open-link" href="https://anti-pretender.github.io/ebooks/" target="_blank" rel="noopener">进入网站 ↗</a></div>
       </div>
     </article>
 
-    <article class="world" data-world="weird-food" data-state="idle" style="--accent:#A8D86E">
-      <div class="screen" aria-label="中国奇异食物分析实机预览">
-        <iframe data-src="https://anti-pretender.github.io/weird-food/" title="中国奇异食物分析实机预览"></iframe>
-        <div class="screen-loading"><span class="loading-ring" aria-hidden="true"></span><span>正在接通这个窗口…</span></div>
-        <div class="screen-fallback">
-          <p>这个窗口暂时没接通，可能是 GitHub Pages 打了个盹。</p>
-          <small>也可以直接打开原站看</small>
-          <button class="retry-btn" type="button">重新接通</button>
-        </div>
-        <div class="live-flag"><i aria-hidden="true"></i><span>正在接通</span></div>
-        <button class="screen-shield" type="button" aria-label="接管中国奇异食物分析窗口"><span class="takeover-hint">点一下，接管这个窗口</span></button>
-        <button class="release-btn" type="button">交还演示</button>
-      </div>
+    <article class="world" style="--accent:#A8D86E">
+      <a class="screen" href="https://anti-pretender.github.io/weird-food/" target="_blank" rel="noopener" aria-label="进入中国奇异食物分析">
+        <video muted loop playsinline autoplay preload="metadata" poster="videos/weirdfood.jpg" aria-hidden="true"><source src="videos/weirdfood.mp4" type="video/mp4"></video>
+        <span class="enter-text">点一下，进入中国奇异食物分析</span>
+        <span class="go-dot" aria-hidden="true">↗</span>
+      </a>
       <div class="caption">
-        <div class="cap-top"><span class="num">05</span><h2>中国奇异食物分析</h2><span class="kind">数据长图</span></div>
+        <div class="cap-top"><span class="num">05</span><h2><a href="https://anti-pretender.github.io/weird-food/" target="_blank" rel="noopener">中国奇异食物分析</a></h2><span class="kind">数据长图</span></div>
         <p class="desc">754 种地方奇食的系数榜、谱系与一张可以按到地级市的互动地图。</p>
-        <div class="cap-bottom"><span class="detail">754 条奇食</span><a class="open-link" href="https://anti-pretender.github.io/weird-food/" target="_blank" rel="noopener">打开原站</a></div>
+        <div class="cap-bottom"><span class="detail">754 条奇食</span><a class="open-link" href="https://anti-pretender.github.io/weird-food/" target="_blank" rel="noopener">进入网站 ↗</a></div>
       </div>
     </article>
 
-    <article class="world" data-world="line-globe" data-state="idle" style="--accent:#5BC9F2">
-      <div class="screen" aria-label="线条地球实机预览">
-        <iframe data-src="https://anti-pretender.github.io/line-globe/" title="线条地球实机预览"></iframe>
-        <div class="screen-loading"><span class="loading-ring" aria-hidden="true"></span><span>正在接通这个窗口…</span></div>
-        <div class="screen-fallback">
-          <p>这个窗口暂时没接通，可能是 GitHub Pages 打了个盹。</p>
-          <small>也可以直接打开原站看</small>
-          <button class="retry-btn" type="button">重新接通</button>
-        </div>
-        <div class="live-flag"><i aria-hidden="true"></i><span>正在接通</span></div>
-        <button class="screen-shield" type="button" aria-label="接管线条地球窗口"><span class="takeover-hint">点一下，接管这个窗口</span></button>
-        <button class="release-btn" type="button">交还演示</button>
-      </div>
+    <article class="world" style="--accent:#5BC9F2">
+      <a class="screen" href="https://anti-pretender.github.io/line-globe/" target="_blank" rel="noopener" aria-label="进入线条地球">
+        <video muted loop playsinline autoplay preload="metadata" poster="videos/lineglobe.jpg" aria-hidden="true"><source src="videos/lineglobe.mp4" type="video/mp4"></video>
+        <span class="enter-text">点一下，进入线条地球</span>
+        <span class="go-dot" aria-hidden="true">↗</span>
+      </a>
       <div class="caption">
-        <div class="cap-top"><span class="num">06</span><h2>线条地球</h2><span class="kind">地理探索</span></div>
+        <div class="cap-top"><span class="num">06</span><h2><a href="https://anti-pretender.github.io/line-globe/" target="_blank" rel="noopener">线条地球</a></h2><span class="kind">地理探索</span></div>
         <p class="desc">在可旋转的线条地球上找国家、认边界，题库覆盖 262 个国家和地区。</p>
-        <div class="cap-bottom"><span class="detail">262 个国家和地区</span><a class="open-link" href="https://anti-pretender.github.io/line-globe/" target="_blank" rel="noopener">打开原站</a></div>
+        <div class="cap-bottom"><span class="detail">262 个国家和地区</span><a class="open-link" href="https://anti-pretender.github.io/line-globe/" target="_blank" rel="noopener">进入网站 ↗</a></div>
       </div>
     </article>
 
-    <article class="world" data-world="worst-cases" data-state="idle" style="--accent:#E9C75E">
-      <div class="screen" aria-label="中美最恶案件统计实机预览">
-        <iframe data-src="https://anti-pretender.github.io/china-worst-cases/" title="中美各地区最恶案件统计实机预览"></iframe>
-        <div class="screen-loading"><span class="loading-ring" aria-hidden="true"></span><span>正在接通这个窗口…</span></div>
-        <div class="screen-fallback">
-          <p>这个窗口暂时没接通，可能是 GitHub Pages 打了个盹。</p>
-          <small>也可以直接打开原站看</small>
-          <button class="retry-btn" type="button">重新接通</button>
-        </div>
-        <div class="live-flag"><i aria-hidden="true"></i><span>正在接通</span></div>
-        <button class="screen-shield" type="button" aria-label="接管中美最恶案件统计窗口"><span class="takeover-hint">点一下，接管这个窗口</span></button>
-        <button class="release-btn" type="button">交还演示</button>
-      </div>
+    <article class="world" style="--accent:#E9C75E">
+      <a class="screen" href="https://anti-pretender.github.io/china-worst-cases/" target="_blank" rel="noopener" aria-label="进入中美各地区最恶案件统计">
+        <video muted loop playsinline autoplay preload="metadata" poster="videos/worstcases.jpg" aria-hidden="true"><source src="videos/worstcases.mp4" type="video/mp4"></video>
+        <span class="enter-text">点一下，进入中美各地区最恶案件统计</span>
+        <span class="go-dot" aria-hidden="true">↗</span>
+      </a>
       <div class="caption">
-        <div class="cap-top"><span class="num">07</span><h2>中美各地区最恶案件统计</h2><span class="kind">数据档案</span></div>
+        <div class="cap-top"><span class="num">07</span><h2><a href="https://anti-pretender.github.io/china-worst-cases/" target="_blank" rel="noopener">中美各地区最恶案件统计</a></h2><span class="kind">数据档案</span></div>
         <p class="desc">按地区与犯罪类型，翻看中国 170 案、美国 250 案的重大案件记录。</p>
-        <div class="cap-bottom"><span class="detail">中国 170 案 / 美国 250 案</span><a class="open-link" href="https://anti-pretender.github.io/china-worst-cases/" target="_blank" rel="noopener">打开原站</a></div>
+        <div class="cap-bottom"><span class="detail">中国 170 案 / 美国 250 案</span><a class="open-link" href="https://anti-pretender.github.io/china-worst-cases/" target="_blank" rel="noopener">进入网站 ↗</a></div>
       </div>
     </article>
 
-    <article class="world" data-world="ielts" data-state="idle" style="--accent:#F0EBDF">
-      <div class="screen" aria-label="IELTS Mock 实机预览">
-        <iframe data-src="https://anti-pretender.github.io/ielts-mock/" title="IELTS Mock 机考练习实机预览"></iframe>
-        <div class="screen-loading"><span class="loading-ring" aria-hidden="true"></span><span>正在接通这个窗口…</span></div>
-        <div class="screen-fallback">
-          <p>这个窗口暂时没接通，可能是 GitHub Pages 打了个盹。</p>
-          <small>也可以直接打开原站看</small>
-          <button class="retry-btn" type="button">重新接通</button>
-        </div>
-        <div class="live-flag"><i aria-hidden="true"></i><span>正在接通</span></div>
-        <button class="screen-shield" type="button" aria-label="接管 IELTS Mock 窗口"><span class="takeover-hint">点一下，接管这个窗口</span></button>
-        <button class="release-btn" type="button">交还演示</button>
-      </div>
+    <article class="world" style="--accent:#F0EBDF">
+      <a class="screen" href="https://anti-pretender.github.io/ielts-mock/" target="_blank" rel="noopener" aria-label="进入 IELTS Mock">
+        <video muted loop playsinline autoplay preload="metadata" poster="videos/ielts.jpg" aria-hidden="true"><source src="videos/ielts.mp4" type="video/mp4"></video>
+        <span class="enter-text">点一下，进入 IELTS Mock</span>
+        <span class="go-dot" aria-hidden="true">↗</span>
+      </a>
       <div class="caption">
-        <div class="cap-top"><span class="num">08</span><h2>IELTS Mock</h2><span class="kind">机考练习</span></div>
+        <div class="cap-top"><span class="num">08</span><h2><a href="https://anti-pretender.github.io/ielts-mock/" target="_blank" rel="noopener">IELTS Mock</a></h2><span class="kind">机考练习</span></div>
         <p class="desc">听说读写四科全流程机考模拟，带倒计时、录音与自动保存。</p>
-        <div class="cap-bottom"><span class="detail">雅思机考练习</span><a class="open-link" href="https://anti-pretender.github.io/ielts-mock/" target="_blank" rel="noopener">打开原站</a></div>
+        <div class="cap-bottom"><span class="detail">雅思机考练习</span><a class="open-link" href="https://anti-pretender.github.io/ielts-mock/" target="_blank" rel="noopener">进入网站 ↗</a></div>
       </div>
     </article>
 
@@ -520,7 +404,7 @@ button{font:inherit}
 
   <footer class="footer">
     <p class="sign">My Little World</p>
-    <p>Henry 的网页作品门厅，2026。每个方框都是一张真实网页；关掉自动演示，窗口就归你操作。</p>
+    <p>Henry 的网页作品门厅，2026。每个方框都是一段实机录屏；点一下，直接进入原站。</p>
     <p><a href="https://github.com/Anti-Pretender" target="_blank" rel="noopener">在 GitHub 看源码</a></p>
   </footer>
 </main>
@@ -528,606 +412,28 @@ button{font:inherit}
 <script>
 (function(){
   'use strict';
-
-  var BASE_WIDTH = 900;
-  var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.worlds > .world'));
-  var loadQueue = [];
-  var activeLoads = 0;
-  var pumping = false;
-
-  var KEEP_GUARD_ON_TAKEOVER = { 'map-quiz': true, 'ebooks': true, 'line-globe': true };
-
-  function sleep(ms){ return new Promise(function(resolve){ setTimeout(resolve, ms); }); }
-
-  function getFrame(card){ return card.querySelector('iframe'); }
-  function getWin(card){
-    try { return getFrame(card).contentWindow; } catch(e){ return null; }
+  var vids = Array.prototype.slice.call(document.querySelectorAll('.screen video'));
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce){
+    vids.forEach(function(v){ v.removeAttribute('autoplay'); v.autoplay = false; try { v.pause(); } catch(e){} });
+    return;
   }
-  function getDoc(card){
-    try { return getFrame(card).contentDocument; } catch(e){ return null; }
-  }
-  function setFlag(card, text){
-    var el = card.querySelector('.live-flag span');
-    if (el) el.textContent = text;
-  }
-  function setLoadingText(card, text){
-    var el = card.querySelector('.screen-loading span:last-child');
-    if (el) el.textContent = text;
-  }
-
-  function fitCard(card){
-    var screen = card.querySelector('.screen');
-    var frame = getFrame(card);
-    if (!screen || !frame) return;
-    var width = screen.clientWidth;
-    if (!width) return;
-    frame.style.setProperty('--s', (width / BASE_WIDTH).toFixed(5));
-  }
-
-  if ('ResizeObserver' in window){
-    var ro = new ResizeObserver(function(entries){
-      entries.forEach(function(entry){
-        var card = entry.target.closest('.world');
-        if (card) fitCard(card);
-      });
-    });
-    cards.forEach(function(card){
-      var screen = card.querySelector('.screen');
-      if (screen) ro.observe(screen);
-      fitCard(card);
-    });
-  } else {
-    window.addEventListener('resize', function(){ cards.forEach(fitCard); });
-    cards.forEach(fitCard);
-  }
-
-  function installGuard(card, win){
-    if (!win || win.__mlwGuard) return;
-    try {
-      var proto = win.Storage.prototype;
-      win.__mlwGuard = { set: proto.setItem, remove: proto.removeItem, clear: proto.clear, get: proto.getItem };
-      proto.setItem = function(){};
-      proto.removeItem = function(){};
-      proto.clear = function(){};
-      proto.getItem = function(){ return null; };
-    } catch(e){}
-  }
-  function restoreGuard(win){
-    if (!win) return;
-    try {
-      if (win.__mlwGuard){
-        var proto = win.Storage.prototype;
-        proto.setItem = win.__mlwGuard.set;
-        proto.removeItem = win.__mlwGuard.remove;
-        proto.clear = win.__mlwGuard.clear;
-        proto.getItem = win.__mlwGuard.get;
-        win.__mlwGuard = null;
-      }
-    } catch(e){}
-  }
-
-  function clickSelector(doc, selector){
-    if (!doc) return false;
-    try {
-      var el = doc.querySelector(selector);
-      if (el) { el.click(); return true; }
-    } catch(e){}
-    return false;
-  }
-  function clickByText(doc, selector, text){
-    if (!doc) return false;
-    try {
-      var list = Array.prototype.slice.call(doc.querySelectorAll(selector));
-      for (var i = 0; i < list.length; i++){
-        var el = list[i];
-        if (el.offsetParent !== null && (el.innerText || el.textContent || '').trim().indexOf(text) >= 0){
-          el.click(); return true;
-        }
-      }
-    } catch(e){}
-    return false;
-  }
-
-  function stopPilot(card){
-    card._pilotToken = null;
-  }
-
-  function startPilot(card){
-    if (reducedMotion || card.dataset.state !== 'live') return;
-    var token = {};
-    card._pilotToken = token;
-
-    function alive(){ return card._pilotToken === token && card.dataset.state === 'live'; }
-    function wait(ms){
-      return sleep(ms).then(function(){ return alive(); });
-    }
-    function near(){
-      return new Promise(function(resolve){
-        function check(){
-          if (!alive()) return resolve(false);
-          if (card.dataset.near === '1') return resolve(true);
-          setTimeout(check, 320);
-        }
-        check();
-      });
-    }
-    function scrollToY(y, smooth){
-      var win = getWin(card);
-      if (!win) return;
-      try { win.scrollTo({ top: y, left: 0, behavior: smooth === false ? 'auto' : 'smooth' }); }
-      catch(e){ try { win.scrollTo(0, y); } catch(_e){} }
-    }
-    function scrollByY(dy){
-      var win = getWin(card);
-      if (!win) return;
-      try { win.scrollBy({ top: dy, left: 0, behavior: 'smooth' }); }
-      catch(e){ try { win.scrollBy(0, dy); } catch(_e){} }
-    }
-    function waitUntil(docFn, timeoutMs){
-      var started = Date.now();
-      return new Promise(function(resolve){
-        function check(){
-          if (!alive()) return resolve(false);
-          var value = false;
-          try { value = docFn(); } catch(e){}
-          if (value) return resolve(true);
-          if (Date.now() - started > timeoutMs) return resolve(false);
-          setTimeout(check, 260);
-        }
-        check();
-      });
-    }
-
-    async function run(){
-      if (!(await wait(1200))) return;
-      if (!(await near())) return;
-      var world = card.dataset.world;
-
-      if (world === 'map-quiz'){
-        var rounds = 0;
-        while (alive()){
-          if (!(await near())) return;
-          if (rounds >= 4){
-            if (!(await wait(5200))) return;
-            if (!(await near())) return;
-            restartWorld(card, true);
-            return;
-          }
-          var answered = false;
-          try {
-            answered = getWin(card).eval(
-              "(function(){ try { " +
-              "if (typeof hitEls==='undefined'||typeof order==='undefined'||typeof cur==='undefined'||cur>=order.length) return false; " +
-              "var el=hitEls[order[cur]]; if(!el) return false; " +
-              "el.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true})); return true; " +
-              "} catch(err) { return false; } })()"
-            );
-          } catch(e){}
-          if (answered) rounds++;
-          if (!(await wait(2900))) return;
-        }
-      }
-
-      else if (world === 'tangent'){
-        var tReady = await waitUntil(function(){ return getDoc(card) && getDoc(card).querySelectorAll('.filter-btn').length > 0; }, 9000);
-        if (!tReady) return;
-        while (alive()){
-          if (!(await near())) return;
-          scrollToY(0, false);
-          if (!(await wait(1700))) return;
-          scrollToY(380, true);
-          if (!(await wait(2400))) return;
-          clickByText(getDoc(card), '.filter-btn', '社会人文');
-          if (!(await wait(2100))) return;
-          clickSelector(getDoc(card), '#railNext');
-          if (!(await wait(1200))) return;
-          clickSelector(getDoc(card), '#railNext');
-          if (!(await wait(1900))) return;
-          clickByText(getDoc(card), '.filter-btn', '全部');
-          if (!(await wait(1700))) return;
-          scrollToY(0, true);
-          if (!(await wait(3200))) return;
-        }
-      }
-
-      else if (world === 'atlas'){
-        while (alive()){
-          if (!(await near())) return;
-          scrollToY(0, false);
-          if (!(await wait(2600))) return;
-          var stops = [680, 1360, 2140, 2860, 3460];
-          for (var i = 0; i < stops.length; i++){
-            if (!(await near())) return;
-            scrollToY(stops[i], true);
-            if (!(await wait(2450))) return;
-          }
-          scrollToY(0, true);
-          if (!(await wait(2800))) return;
-        }
-      }
-
-      else if (world === 'ebooks'){
-        var eReady = await waitUntil(function(){ return getDoc(card) && getDoc(card).querySelector('.book'); }, 12000);
-        if (!eReady) return;
-        while (alive()){
-          if (!(await near())) return;
-          scrollToY(0, false);
-          if (!(await wait(1900))) return;
-          clickByText(getDoc(card), '.chip', '虚构');
-          if (!(await wait(2300))) return;
-          clickByText(getDoc(card), '.chip', '全部');
-          if (!(await wait(1600))) return;
-          scrollToY(280, true);
-          if (!(await wait(1500))) return;
-          var book = null;
-          try { book = getDoc(card).querySelectorAll('.book')[2]; } catch(e){}
-          if (book) book.classList.add('open');
-          if (!(await wait(2500))) return;
-          if (book) book.classList.remove('open');
-          scrollToY(640, true);
-          if (!(await wait(1800))) return;
-          scrollToY(0, true);
-          if (!(await wait(2600))) return;
-        }
-      }
-
-      else if (world === 'weird-food'){
-        var wReady = await waitUntil(function(){ return getDoc(card) && getDoc(card).querySelector('#atlas'); }, 9000);
-        if (!wReady) return;
-        while (alive()){
-          if (!(await near())) return;
-          scrollToY(0, false);
-          if (!(await wait(1600))) return;
-          var atlasTop = 2800;
-          try {
-            var atlas = getDoc(card).querySelector('#atlas');
-            if (atlas){
-              var rect = atlas.getBoundingClientRect();
-              atlasTop = Math.max(0, rect.top + (getWin(card).scrollY || 0) - 18);
-            }
-          } catch(e){}
-          scrollToY(atlasTop, true);
-          if (!(await wait(2300))) return;
-          clickSelector(getDoc(card), '#modeCount');
-          if (!(await wait(1700))) return;
-          clickSelector(getDoc(card), '#modeCoef');
-          if (!(await wait(2000))) return;
-          scrollByY(420);
-          if (!(await wait(1900))) return;
-          clickSelector(getDoc(card), '#modeCat');
-          if (!(await wait(1600))) return;
-          scrollToY(0, true);
-          if (!(await wait(2500))) return;
-        }
-      }
-
-      else if (world === 'line-globe'){
-        while (alive()){
-          if (!(await near())) return;
-          try { getWin(card).eval('autoRotate = true'); } catch(e){}
-          if (!(await wait(4300))) return;
-          try { getWin(card).eval('autoRotate = false'); } catch(e){}
-          if (!(await wait(500))) return;
-          clickSelector(getDoc(card), '#btn-random');
-          if (!(await wait(4200))) return;
-          clickSelector(getDoc(card), '#info-close');
-          if (!(await wait(1200))) return;
-          try { getWin(card).eval('setZoom(1)'); } catch(e){}
-          if (!(await wait(1400))) return;
-        }
-      }
-
-      else if (world === 'worst-cases'){
-        var cReady = await waitUntil(function(){ return getDoc(card) && getDoc(card).querySelector('#ctUs'); }, 9000);
-        if (!cReady) return;
-        while (alive()){
-          if (!(await near())) return;
-          scrollToY(0, false);
-          if (!(await wait(1200))) return;
-          clickSelector(getDoc(card), '#ctUs');
-          if (!(await wait(1900))) return;
-          scrollToY(130, true);
-          if (!(await wait(1300))) return;
-          clickSelector(getDoc(card), '#tabBoard');
-          if (!(await wait(2200))) return;
-          scrollToY(160, true);
-          if (!(await wait(1600))) return;
-          clickSelector(getDoc(card), '#tabRegion');
-          if (!(await wait(1200))) return;
-          clickSelector(getDoc(card), '#ctCn');
-          if (!(await wait(1700))) return;
-          scrollToY(0, true);
-          if (!(await wait(2000))) return;
-        }
-      }
-
-      else if (world === 'ielts'){
-        var iReady = await waitUntil(function(){
-          var d = getDoc(card);
-          if (!d) return false;
-          var bs = d.querySelectorAll('button');
-          for (var j = 0; j < bs.length; j++) if (bs[j].innerText.trim() === 'Start') return true;
-          return false;
-        }, 12000);
-        if (!iReady) return;
-        scrollToY(0, false);
-        if (!(await wait(1200))) return;
-        try {
-          var d0 = getDoc(card);
-          var startBtn = null;
-          Array.prototype.forEach.call(d0.querySelectorAll('button'), function(b){
-            if (!startBtn && b.innerText.trim() === 'Start' && b.offsetParent !== null) startBtn = b;
-          });
-          if (startBtn) startBtn.click();
-        } catch(e){}
-        if (!(await wait(1600))) return;
-        if (!(await near())) return;
-        var gReady = await waitUntil(function(){ return getDoc(card) && getDoc(card).querySelector('#gateSkip'); }, 4000);
-        if (gReady) clickSelector(getDoc(card), '#gateSkip');
-        if (!(await wait(1800))) return;
-        scrollToY(0, false);
-      }
-    }
-
-    run().catch(function(){});
-  }
-
-  function isErrorText(text){
-    return /upstream connect error|page not found|404 not found|there isn.t a github pages site here/i.test((text || '').slice(0, 400));
-  }
-
-  function injectScrollStyle(doc){
-    try {
-      if (!doc || doc.__mlwScrollStyle) return;
-      var style = doc.createElement('style');
-      style.textContent = 'html{scrollbar-width:none!important;-ms-overflow-style:none!important}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}';
-      (doc.head || doc.documentElement).appendChild(style);
-      doc.__mlwScrollStyle = style;
-    } catch(e){}
-  }
-
-  function onReady(card, seq, doc){
-    if (seq !== card._loadSeq) return;
-    injectScrollStyle(doc);
-    try { fitCard(card); } catch(e){}
-    card.dataset.state = 'live';
-    card.dataset.attempts = '0';
-    var win = doc.defaultView;
-    installGuard(card, win);
-    setFlag(card, reducedMotion ? '实机运行' : '自动演示中');
-    if (!reducedMotion) startPilot(card);
-  }
-
-  function failLoad(card, seq){
-    if (seq !== card._loadSeq) return;
-    var attempts = parseInt(card.dataset.attempts || '0', 10) + 1;
-    card.dataset.attempts = String(attempts);
-    clearTimeout(card._retryTimer);
-    if (attempts <= 3){
-      card.dataset.state = 'retrying';
-      setFlag(card, '重新接通');
-      setLoadingText(card, '再接通一次…');
-      card._retryTimer = setTimeout(function(){
-        if (card.dataset.near !== '1' || card.dataset.state !== 'retrying') return;
-        card.dataset.state = 'idle';
-        queueLoad(card, false);
-      }, 1200 * attempts);
-    } else {
-      card.dataset.state = 'error';
-      setFlag(card, '暂时离线');
-      card._retryTimer = setTimeout(function(){
-        if (card.dataset.near === '1' && card.dataset.state === 'error'){
-          card.dataset.attempts = '0';
-          card.dataset.state = 'idle';
-          queueLoad(card, false);
-        }
-      }, 18000);
-    }
-  }
-
-  function loadWorld(card){
-    return new Promise(function(resolve){
-      var frame = getFrame(card);
-      var seq = (card._loadSeq || 0) + 1;
-      card._loadSeq = seq;
-      card.dataset.state = 'loading';
-      setFlag(card, '正在接通');
-      setLoadingText(card, '正在接通这个窗口…');
-      var attemptCount = parseInt(card.dataset.attempts || '0', 10);
-      var targetUrl = frame.dataset.src;
-      if (attemptCount > 0) targetUrl += (targetUrl.indexOf('?') >= 0 ? '&' : '?') + '_mlw=' + Date.now();
-      frame.src = targetUrl;
-
-      var finished = false;
-      var timer = null;
-      var hardTimer = null;
-      var started = Date.now();
-
-      function same(){ return seq === card._loadSeq; }
-      function finish(){
-        if (finished) return;
-        finished = true;
-        if (timer) clearInterval(timer);
-        if (hardTimer) clearTimeout(hardTimer);
-        resolve();
-      }
-
-      timer = setInterval(function(){
-        if (!same()){ finish(); return; }
-        var doc = null;
-        try { doc = frame.contentDocument; } catch(e){ return; }
-        if (!doc || !doc.body) return;
-        var text = (doc.body.innerText || '').trim();
-        if (isErrorText(text) && (doc.readyState === 'complete' || /upstream connect error/i.test(text))){
-          failLoad(card, seq); finish(); return;
-        }
-        if ((doc.readyState === 'interactive' || doc.readyState === 'complete') && text.length > 10){
-          onReady(card, seq, doc); finish(); return;
-        }
-        if (doc.readyState === 'complete' && text.length <= 10 && Date.now() - started > 1800){
-          failLoad(card, seq); finish(); return;
-        }
-        if (Date.now() - started > 35000){
-          failLoad(card, seq); finish();
-        }
-      }, 300);
-
-      hardTimer = setTimeout(function(){
-        if (same() && (card.dataset.state === 'loading' || card.dataset.state === 'retrying')){
-          failLoad(card, seq); finish();
-        }
-      }, 38000);
-    });
-  }
-
-  function pumpQueue(){
-    if (pumping) return;
-    pumping = true;
-    (async function(){
-      while (loadQueue.length){
-        while (activeLoads >= 2) await sleep(240);
-        var card = loadQueue.shift();
-        if (!card){ continue; }
-        if (card.dataset.near !== '1' || ['loading','live','taken','retrying'].indexOf(card.dataset.state) >= 0){
-          card._queued = false;
-          continue;
-        }
-        activeLoads++;
-        await sleep(180);
-        try {
-          await loadWorld(card);
-        } finally {
-          card._queued = false;
-          activeLoads--;
-        }
-      }
-      pumping = false;
-    })();
-  }
-
-  function queueLoad(card, force){
-    if (!force && card.dataset.near !== '1') return;
-    if (card._queued) return;
-    if (['loading','live','taken','retrying'].indexOf(card.dataset.state) >= 0) return;
-    card._queued = true;
-    loadQueue.push(card);
-    pumpQueue();
-  }
-
-  function detachFrame(card){
-    var frame = getFrame(card);
-    var win = getWin(card);
-    restoreGuard(win);
-    card._loadSeq = (card._loadSeq || 0) + 1;
-    stopPilot(card);
-    clearTimeout(card._retryTimer);
-    card._queued = false;
-    try { frame.src = 'about:blank'; } catch(e){}
-    card.dataset.state = 'idle';
-    card.dataset.attempts = '0';
-    setFlag(card, '正在接通');
-    setLoadingText(card, '正在接通这个窗口…');
-  }
-
-  function restartWorld(card, immediate){
-    detachFrame(card);
-    if (immediate && card.dataset.near === '1'){
-      card._retryTimer = setTimeout(function(){
-        if (card.dataset.near === '1' && card.dataset.state === 'idle') queueLoad(card, true);
-      }, 260);
-    } else if (card.dataset.near === '1'){
-      queueLoad(card, false);
-    }
-  }
-
-  function unloadWorld(card){
-    if (card.dataset.state === 'idle' || card.dataset.state === 'loading') {
-      card._queued = false;
-      stopPilot(card);
-      card._loadSeq = (card._loadSeq || 0) + 1;
-      clearTimeout(card._retryTimer);
-      card.dataset.state = 'idle';
-      card.dataset.attempts = '0';
-      setFlag(card, '正在接通');
-      setLoadingText(card, '正在接通这个窗口…');
-      try { getFrame(card).src = 'about:blank'; } catch(e){}
-      return;
-    }
-    detachFrame(card);
-  }
-
-  function takeOver(card){
-    if (card.dataset.state !== 'live') return;
-    stopPilot(card);
-    var win = getWin(card);
-    if (!KEEP_GUARD_ON_TAKEOVER[card.dataset.world]) restoreGuard(win);
-    card.dataset.state = 'taken';
-    setFlag(card, '你已接管');
-  }
-
-  function releaseToDemo(card){
-    restartWorld(card, true);
-  }
-
-  cards.forEach(function(card){
-    var shield = card.querySelector('.screen-shield');
-    var release = card.querySelector('.release-btn');
-    var retry = card.querySelector('.retry-btn');
-
-    if (shield){
-      shield.addEventListener('click', function(e){
-        e.preventDefault();
-        takeOver(card);
-      });
-    }
-    if (release){
-      release.addEventListener('click', function(e){
-        e.preventDefault();
-        releaseToDemo(card);
-      });
-    }
-    if (retry){
-      retry.addEventListener('click', function(){
-        clearTimeout(card._retryTimer);
-        card.dataset.attempts = '0';
-        card.dataset.state = 'idle';
-        queueLoad(card, true);
-      });
-    }
+  function play(v){ try { var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); } catch(e){} }
+  vids.forEach(function(v){
+    v.muted = true;
+    v.addEventListener('loadeddata', function(){ if (v.dataset.visible !== '0') play(v); });
   });
-
-  document.addEventListener('keydown', function(e){
-    if (e.key !== 'Escape') return;
-    cards.forEach(function(card){
-      if (card.dataset.state === 'taken') releaseToDemo(card);
-    });
-  });
-
   if ('IntersectionObserver' in window){
-    var nearObserver = new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        var card = entry.target;
-        if (entry.isIntersecting){
-          card.dataset.near = '1';
-          clearTimeout(card._farTimer);
-          if (['idle','error'].indexOf(card.dataset.state) >= 0) queueLoad(card, false);
-        } else {
-          card.dataset.near = '0';
-          clearTimeout(card._farTimer);
-          card._farTimer = setTimeout(function(){
-            if (card.dataset.near === '0') unloadWorld(card);
-          }, 6000);
-        }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        var v = en.target;
+        if (en.isIntersecting){ v.dataset.visible = '1'; if (v.readyState >= 2) play(v); }
+        else { v.dataset.visible = '0'; try { v.pause(); } catch(e){} }
       });
-    }, { rootMargin: '440px 0px', threshold: 0.01 });
-
-    cards.forEach(function(card){ nearObserver.observe(card); });
+    }, { threshold: 0.12 });
+    vids.forEach(function(v){ io.observe(v); });
   } else {
-    cards.forEach(function(card){
-      card.dataset.near = '1';
-      queueLoad(card, false);
-    });
+    vids.forEach(play);
   }
 })();
 </script>
