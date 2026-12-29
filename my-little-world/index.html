@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>My Little World — Henry 的网页作品</title>
-<meta name="description" content="Henry 的网页作品门厅。九个网页，每个方框里是一段实机录屏，点一下直接进入。">
+<meta name="description" content="Henry 的网页作品门厅：GitHub 与 Cloudflare 上的 14 个网页作品。GitHub 每格一段实机录屏，Cloudflare 每格一张界面截图，点一下直接进入。">
 <meta name="theme-color" content="#0C1210">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230C1210'/%3E%3Crect x='17' y='17' width='30' height='30' rx='7' fill='%23DFFF63'/%3E%3C/svg%3E">
 <style>
@@ -229,6 +229,32 @@ button{font:inherit}
 .footer a{color:var(--paper);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
 .footer a:hover{border-color:var(--acid)}
 
+
+/* platform switch */
+.platform-bar{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;padding-top:2px}
+.platform-tabs{display:inline-flex;align-items:center;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:rgba(244,239,228,.045)}
+.platform-tab{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--muted);border-radius:999px;padding:9px 18px;display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-weight:700;font-size:13.5px;line-height:1.1;letter-spacing:.01em;cursor:pointer;transition:background-color .22s ease,color .22s ease,box-shadow .22s ease}
+.platform-tab .count{font-family:var(--serif);font-weight:600;font-size:12px;color:var(--dim);letter-spacing:.02em}
+.platform-tab:hover{color:var(--paper)}
+.platform-tab[aria-selected="true"]{background:var(--acid);color:var(--ink);box-shadow:0 8px 22px -13px rgba(223,255,99,.55)}
+.platform-tab[aria-selected="true"] .count{color:rgba(12,18,16,.6)}
+.platform-note{font-size:12.5px;color:var(--dim)}
+body[data-platform="cloudflare"] .platform-tab[aria-selected="true"]{background:#F6821F;color:#160F06;box-shadow:0 8px 22px -13px rgba(246,130,31,.7)}
+body[data-platform="cloudflare"] .platform-tab[aria-selected="true"] .count{color:rgba(22,15,6,.62)}
+body[data-platform="cloudflare"] .swatch-rail{grid-template-columns:repeat(5,1fr)}
+body[data-platform="cloudflare"] .swatch-rail span:nth-child(n+6){display:none}
+body[data-platform="cloudflare"] .swatch-rail span:nth-child(1){background:#F6821F}
+body[data-platform="cloudflare"] .swatch-rail span:nth-child(2){background:#D9B36A}
+body[data-platform="cloudflare"] .swatch-rail span:nth-child(3){background:#7CD9B2}
+body[data-platform="cloudflare"] .swatch-rail span:nth-child(4){background:#8DD0E8}
+body[data-platform="cloudflare"] .swatch-rail span:nth-child(5){background:#A8B6FF}
+
+.panel[hidden]{display:none}
+.panel{animation:panelIn .34s cubic-bezier(.2,.8,.2,1) both}
+@keyframes panelIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#111713;pointer-events:none;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.world:hover .screen img{transform:scale(1.03)}
+
 @media (max-width:860px){
   .hero{grid-template-columns:1fr;gap:28px;align-items:start}
   .hero-copy{padding-left:0;padding-top:22px;border-left:0;border-top:1px solid var(--line)}
@@ -241,6 +267,8 @@ button{font:inherit}
 }
 @media (max-width:520px){
   .topline{padding-block:14px}
+  .platform-note{display:none}
+  .platform-tab{padding:9px 15px}
   .hero{padding-top:28px;padding-bottom:42px}
   .hero h1{font-size:clamp(3.55rem,20vw,5.6rem)}
   .hero-copy .lede{font-size:1.18rem}
@@ -259,6 +287,7 @@ button{font:inherit}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   .world:hover .screen{transform:none}
   .world:hover .screen video{transform:none}
+  .world:hover .screen img{transform:none}
 }
 </style>
 </head>
@@ -270,8 +299,15 @@ button{font:inherit}
   <div class="topline wrap">
     <a class="brand" href="#top">Henry / 网页作品</a>
     <nav aria-label="站外链接">
-      <a href="https://github.com/Anti-Pretender" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/Anti-Pretender" target="_blank" rel="noopener">GitHub 主页 ↗</a>
     </nav>
+  </div>
+  <div class="platform-bar wrap">
+    <div class="platform-tabs" role="tablist" aria-label="按托管平台选择作品">
+      <button class="platform-tab" id="tab-github" type="button" role="tab" aria-selected="true" aria-controls="panel-github" data-platform-tab="github">GitHub <span class="count">9</span></button>
+      <button class="platform-tab" id="tab-cloudflare" type="button" role="tab" aria-selected="false" aria-controls="panel-cloudflare" data-platform-tab="cloudflare" tabindex="-1">Cloudflare <span class="count">5</span></button>
+    </div>
+    <span class="platform-note">GitHub 实机录屏 / Cloudflare 界面截图</span>
   </div>
   <div class="hero wrap" id="top">
     <div class="hero-title">
@@ -279,11 +315,11 @@ button{font:inherit}
       <h1><span>My Little</span><span class="world">World</span></h1>
     </div>
     <div class="hero-copy">
-      <p class="lede">九个网页，九个正在运转的小世界。</p>
-      <p class="body">每个方框里都是一段实机录屏，看几秒就知道它长什么样、怎么玩。想看完整的，点一下方框，直接进入那个网站。</p>
+      <p class="lede" id="hero-lede">九个网页，九个正在运转的小世界。</p>
+      <p class="body" id="hero-body">每个方框里都是一段实机录屏，看几秒就知道它长什么样、怎么玩。想看完整的，点一下方框，直接进入那个网站。</p>
       <div class="hero-actions">
         <a class="hero-cta" href="#worlds">开始逛</a>
-        <span class="hero-note">9 个作品 / 每格一段实机录屏</span>
+        <span class="hero-note" id="hero-note">9 个作品 / 每格一段实机录屏</span>
       </div>
     </div>
   </div>
@@ -291,10 +327,11 @@ button{font:inherit}
 
 <main class="wrap">
   <div class="grid-head" id="worlds">
-    <span><strong>九个窗口</strong>，从左到右，从上到下</span>
-    <span>每格实机录屏 · 点方框直接进入原站</span>
+    <span><strong id="grid-title">九个窗口</strong>，从左到右，从上到下</span>
+    <span id="grid-sub">每格实机录屏 · 点方框直接进入原站</span>
   </div>
 
+  <div class="panel" id="panel-github" role="tabpanel" aria-labelledby="tab-github" data-platform-panel="github">
   <div class="worlds">
 
     <article class="world" style="--accent:#7C9BFF">
@@ -415,10 +452,82 @@ button{font:inherit}
     </article>
 
   </div>
+  </div>
+
+  <div class="panel" id="panel-cloudflare" role="tabpanel" aria-labelledby="tab-cloudflare" data-platform-panel="cloudflare" hidden>
+  <div class="worlds">
+
+    <article class="world" style="--accent:#F6821F">
+      <a class="screen" href="https://china-prefecture-plan.pages.dev/" target="_blank" rel="noopener" aria-label="进入地级行政区补全计划">
+        <img src="shots/cf-prefecture.jpg" alt="" loading="lazy" decoding="async">
+        <span class="enter-text">点一下，进入地级行政区补全计划</span>
+        <span class="go-dot" aria-hidden="true">↗</span>
+      </a>
+      <div class="caption">
+        <div class="cap-top"><span class="num">01</span><h2><a href="https://china-prefecture-plan.pages.dev/" target="_blank" rel="noopener">地级行政区补全计划</a></h2><span class="kind">地图计划</span></div>
+        <p class="desc">把了解过的地级行政区一一点亮：293 个地级市、30 个自治州、7 个地区、3 个盟，共 333 格，还带 3D 老虎机和名称由来。</p>
+        <div class="cap-bottom"><span class="detail">333 个地级行政区</span><a class="open-link" href="https://china-prefecture-plan.pages.dev/" target="_blank" rel="noopener">进入网站 ↗</a></div>
+      </div>
+    </article>
+
+    <article class="world" style="--accent:#D9B36A">
+      <a class="screen" href="https://xiangqi-bf6.pages.dev/" target="_blank" rel="noopener" aria-label="进入中国象棋">
+        <img src="shots/cf-xiangqi.jpg" alt="" loading="lazy" decoding="async">
+        <span class="enter-text">点一下，进入中国象棋</span>
+        <span class="go-dot" aria-hidden="true">↗</span>
+      </a>
+      <div class="caption">
+        <div class="cap-top"><span class="num">02</span><h2><a href="https://xiangqi-bf6.pages.dev/" target="_blank" rel="noopener">中国象棋</a></h2><span class="kind">棋类游戏</span></div>
+        <p class="desc">实木棋盘配真实落子声，支持双人同屏对战与内置 Pikafish AI，三档难度和思考时长都能调。</p>
+        <div class="cap-bottom"><span class="detail">双人对战 · 内置 AI</span><a class="open-link" href="https://xiangqi-bf6.pages.dev/" target="_blank" rel="noopener">进入网站 ↗</a></div>
+      </div>
+    </article>
+
+    <article class="world" style="--accent:#7CD9B2">
+      <a class="screen" href="https://five-rapfi.pages.dev/" target="_blank" rel="noopener" aria-label="进入 Five · 残局">
+        <img src="shots/cf-five.jpg" alt="" loading="lazy" decoding="async">
+        <span class="enter-text">点一下，进入 Five · 残局</span>
+        <span class="go-dot" aria-hidden="true">↗</span>
+      </a>
+      <div class="caption">
+        <div class="cap-top"><span class="num">03</span><h2><a href="https://five-rapfi.pages.dev/" target="_blank" rel="noopener">Five · 残局</a></h2><span class="kind">五子棋残局</span></div>
+        <p class="desc">15×15 无禁手五子棋残局，231 道题从三步杀到长手筋；离线战术 AI 陪练，带提示、悔棋和正解演示。</p>
+        <div class="cap-bottom"><span class="detail">231 道残局</span><a class="open-link" href="https://five-rapfi.pages.dev/" target="_blank" rel="noopener">进入网站 ↗</a></div>
+      </div>
+    </article>
+
+    <article class="world" style="--accent:#8DD0E8">
+      <a class="screen" href="https://gomoku-cbj.pages.dev/" target="_blank" rel="noopener" aria-label="进入 Five · 残局 40 题">
+        <img src="shots/cf-gomoku.jpg" alt="" loading="lazy" decoding="async">
+        <span class="enter-text">点一下，进入 Five · 残局 40 题</span>
+        <span class="go-dot" aria-hidden="true">↗</span>
+      </a>
+      <div class="caption">
+        <div class="cap-top"><span class="num">04</span><h2><a href="https://gomoku-cbj.pages.dev/" target="_blank" rel="noopener">Five · 残局 40 题</a></h2><span class="kind">五子棋残局</span></div>
+        <p class="desc">40 道精选五子棋残局，从 1A 开始，每题只给最短手数；带离线战术 AI、提示和正解演示。</p>
+        <div class="cap-bottom"><span class="detail">40 道残局</span><a class="open-link" href="https://gomoku-cbj.pages.dev/" target="_blank" rel="noopener">进入网站 ↗</a></div>
+      </div>
+    </article>
+
+    <article class="world" style="--accent:#A8B6FF">
+      <a class="screen" href="https://anti-pretender.pages.dev/" target="_blank" rel="noopener" aria-label="进入广东·港澳找市挑战">
+        <img src="shots/cf-anti-pretender.jpg" alt="" loading="lazy" decoding="async">
+        <span class="enter-text">点一下，进入广东·港澳找市挑战</span>
+        <span class="go-dot" aria-hidden="true">↗</span>
+      </a>
+      <div class="caption">
+        <div class="cap-top"><span class="num">05</span><h2><a href="https://anti-pretender.pages.dev/" target="_blank" rel="noopener">广东·港澳找市挑战</a></h2><span class="kind">找市游戏</span></div>
+        <p class="desc">21 市加上香港、澳门，共 23 题。地图上的名字全部隐去，按题目和车牌代号点出那座城市。</p>
+        <div class="cap-bottom"><span class="detail">23 题 · 广东港澳</span><a class="open-link" href="https://anti-pretender.pages.dev/" target="_blank" rel="noopener">进入网站 ↗</a></div>
+      </div>
+    </article>
+
+  </div>
+  </div>
 
   <footer class="footer">
     <p class="sign">My Little World</p>
-    <p>Henry 的网页作品门厅，2026。每个方框都是一段实机录屏；点一下，直接进入原站。</p>
+    <p id="footer-note">Henry 的网页作品门厅，2026。每个方框都是一段实机录屏；点一下，直接进入原站。</p>
     <p><a href="https://github.com/Anti-Pretender" target="_blank" rel="noopener">在 GitHub 看源码</a></p>
   </footer>
 </main>
@@ -426,29 +535,87 @@ button{font:inherit}
 <script>
 (function(){
   'use strict';
-  var vids = Array.prototype.slice.call(document.querySelectorAll('.screen video'));
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var vids = Array.prototype.slice.call(document.querySelectorAll('#panel-github .screen video'));
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-platform-tab]'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('[data-platform-panel]'));
+  var COPY = {
+    github: {
+      lede: '九个网页，九个正在运转的小世界。',
+      body: '每个方框里都是一段实机录屏，看几秒就知道它长什么样、怎么玩。想看完整的，点一下方框，直接进入那个网站。',
+      note: '9 个作品 / 每格一段实机录屏',
+      gridTitle: '九个窗口',
+      gridSub: '每格实机录屏 · 点方框直接进入原站',
+      footer: 'Henry 的网页作品门厅，2026。每个方框都是一段实机录屏；点一下，直接进入原站。'
+    },
+    cloudflare: {
+      lede: '五个网页，五个同样在运转的小世界。',
+      body: '这里的每个方框是一张使用界面截图，先看一眼它长什么样。想看完整的，点一下方框，直接进入那个网站。',
+      note: '5 个作品 / 每格一张界面截图',
+      gridTitle: '五个窗口',
+      gridSub: '每格界面截图 · 点方框直接进入原站',
+      footer: 'Henry 的网页作品门厅，2026。Cloudflare 上的五个作品以界面截图呈现；点一下，直接进入原站。'
+    }
+  };
+  function play(v){ try { var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); } catch(e){} }
+  function setText(id, text){ var el = document.getElementById(id); if (el) el.textContent = text; }
+  function setPlatform(name, opts){
+    if (!COPY[name]) name = 'github';
+    document.body.setAttribute('data-platform', name);
+    tabs.forEach(function(t){
+      var on = t.getAttribute('data-platform-tab') === name;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      if (on && opts && opts.focus) t.focus();
+    });
+    panels.forEach(function(p){ p.hidden = p.getAttribute('data-platform-panel') !== name; });
+    var c = COPY[name];
+    setText('hero-lede', c.lede);
+    setText('hero-body', c.body);
+    setText('hero-note', c.note);
+    setText('grid-title', c.gridTitle);
+    setText('grid-sub', c.gridSub);
+    setText('footer-note', c.footer);
+    vids.forEach(function(v){
+      if (name === 'github'){
+        if (!reduce && v.dataset.visible !== '0' && v.readyState >= 2) play(v);
+      } else {
+        try { v.pause(); } catch(e){}
+      }
+    });
+  }
+
   if (reduce){
     vids.forEach(function(v){ v.removeAttribute('autoplay'); v.autoplay = false; try { v.pause(); } catch(e){} });
-    return;
-  }
-  function play(v){ try { var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); } catch(e){} }
-  vids.forEach(function(v){
-    v.muted = true;
-    v.addEventListener('loadeddata', function(){ if (v.dataset.visible !== '0') play(v); });
-  });
-  if ('IntersectionObserver' in window){
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        var v = en.target;
-        if (en.isIntersecting){ v.dataset.visible = '1'; if (v.readyState >= 2) play(v); }
-        else { v.dataset.visible = '0'; try { v.pause(); } catch(e){} }
-      });
-    }, { threshold: 0.12 });
-    vids.forEach(function(v){ io.observe(v); });
   } else {
-    vids.forEach(play);
+    vids.forEach(function(v){
+      v.muted = true;
+      v.addEventListener('loadeddata', function(){ if (v.dataset.visible !== '0' && document.body.getAttribute('data-platform') === 'github') play(v); });
+    });
+    if ('IntersectionObserver' in window){
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          var v = en.target;
+          if (en.isIntersecting){ v.dataset.visible = '1'; if (v.readyState >= 2 && document.body.getAttribute('data-platform') === 'github') play(v); }
+          else { v.dataset.visible = '0'; try { v.pause(); } catch(e){} }
+        });
+      }, { threshold: 0.12 });
+      vids.forEach(function(v){ io.observe(v); });
+    } else {
+      vids.forEach(play);
+    }
   }
+
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ setPlatform(t.getAttribute('data-platform-tab')); });
+    t.addEventListener('keydown', function(e){
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      var next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      setPlatform(next.getAttribute('data-platform-tab'), { focus: true });
+    });
+  });
+  setPlatform('github');
 })();
 </script>
 </body>
