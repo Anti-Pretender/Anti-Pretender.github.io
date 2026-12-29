@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>My Little World — Henry 的网页作品</title>
-<meta name="description" content="Henry 的网页作品门厅。八个网页，每个方框里是一段实机录屏，点一下直接进入。">
+<meta name="description" content="Henry 的网页作品门厅。九个网页，每个方框里是一段实机录屏，点一下直接进入。">
 <meta name="theme-color" content="#0C1210">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230C1210'/%3E%3Crect x='17' y='17' width='30' height='30' rx='7' fill='%23DFFF63'/%3E%3C/svg%3E">
 <style>
@@ -59,7 +59,7 @@ button{font:inherit}
 
 .swatch-rail{
   position:sticky;top:0;z-index:50;
-  height:5px;display:grid;grid-template-columns:repeat(8,1fr);
+  height:5px;display:grid;grid-template-columns:repeat(9,1fr);
   background:var(--bg);
 }
 .swatch-rail span{display:block;height:100%}
@@ -71,6 +71,7 @@ button{font:inherit}
 .swatch-rail span:nth-child(6){background:#5BC9F2}
 .swatch-rail span:nth-child(7){background:#E9C75E}
 .swatch-rail span:nth-child(8){background:#F0EBDF}
+.swatch-rail span:nth-child(9){background:#D29BFF}
 
 .wrap{width:min(100% - (var(--gutter) * 2),var(--max));margin-inline:auto}
 
@@ -263,7 +264,7 @@ button{font:inherit}
 </head>
 <body>
 <a class="skip-link" href="#worlds">跳到作品</a>
-<div class="swatch-rail" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<div class="swatch-rail" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
 
 <header class="masthead">
   <div class="topline wrap">
@@ -278,11 +279,11 @@ button{font:inherit}
       <h1><span>My Little</span><span class="world">World</span></h1>
     </div>
     <div class="hero-copy">
-      <p class="lede">八个网页，八个正在运转的小世界。</p>
+      <p class="lede">九个网页，九个正在运转的小世界。</p>
       <p class="body">每个方框里都是一段实机录屏，看几秒就知道它长什么样、怎么玩。想看完整的，点一下方框，直接进入那个网站。</p>
       <div class="hero-actions">
         <a class="hero-cta" href="#worlds">开始逛</a>
-        <span class="hero-note">8 个作品 / 每格一段实机录屏</span>
+        <span class="hero-note">9 个作品 / 每格一段实机录屏</span>
       </div>
     </div>
   </div>
@@ -290,7 +291,7 @@ button{font:inherit}
 
 <main class="wrap">
   <div class="grid-head" id="worlds">
-    <span><strong>八个窗口</strong>，从左到右，从上到下</span>
+    <span><strong>九个窗口</strong>，从左到右，从上到下</span>
     <span>每格实机录屏 · 点方框直接进入原站</span>
   </div>
 
@@ -397,6 +398,19 @@ button{font:inherit}
         <div class="cap-top"><span class="num">08</span><h2><a href="https://anti-pretender.github.io/ielts-mock/" target="_blank" rel="noopener">IELTS Mock</a></h2><span class="kind">机考练习</span></div>
         <p class="desc">听说读写四科全流程机考模拟，带倒计时、录音与自动保存。</p>
         <div class="cap-bottom"><span class="detail">雅思机考练习</span><a class="open-link" href="https://anti-pretender.github.io/ielts-mock/" target="_blank" rel="noopener">进入网站 ↗</a></div>
+      </div>
+    </article>
+
+    <article class="world" style="--accent:#D29BFF">
+      <a class="screen" href="https://anti-pretender.github.io/chinese-dialect-map/" target="_blank" rel="noopener" aria-label="进入中国汉语方言地图">
+        <video muted loop playsinline autoplay preload="metadata" poster="videos/dialect.jpg" aria-hidden="true"><source src="videos/dialect.mp4" type="video/mp4"></video>
+        <span class="enter-text">点一下，进入中国汉语方言地图</span>
+        <span class="go-dot" aria-hidden="true">↗</span>
+      </a>
+      <div class="caption">
+        <div class="cap-top"><span class="num">09</span><h2><a href="https://anti-pretender.github.io/chinese-dialect-map/" target="_blank" rel="noopener">中国汉语方言地图</a></h2><span class="kind">语言地图</span></div>
+        <p class="desc">2,896 个县级单元按主要方言着色，方言区、片、小片三级切换；放大后能看到多方言县的斜线与圆点。</p>
+        <div class="cap-bottom"><span class="detail">2,896 个县级单元</span><a class="open-link" href="https://anti-pretender.github.io/chinese-dialect-map/" target="_blank" rel="noopener">进入网站 ↗</a></div>
       </div>
     </article>
 
