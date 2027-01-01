@@ -5,7 +5,6 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/sync-fangyan-baodian.yml'
-      - 'my-little-world/index.html'
   workflow_dispatch:
 
 permissions:
@@ -30,56 +29,11 @@ jobs:
           test "$(wc -c < my-little-world/shots/fangyan-baodian.jpg)" -gt 50000
           grep -q "方言开口宝典" my-little-world/fangyan-baodian/index.html
           ls -lh my-little-world/fangyan-baodian/index.html my-little-world/shots/fangyan-baodian.jpg
-      - name: Add card to My Little World portal
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          p = Path('my-little-world/index.html')
-          s = p.read_text(encoding='utf-8')
-          if 'my-little-world/fangyan-baodian/' in s:
-              print('card already present')
-          else:
-              reps = [
-                  ('GitHub 与 Cloudflare 上的 14 个网页作品', 'GitHub 与 Cloudflare 上的 15 个网页作品'),
-                  ('GitHub <span class="count">9</span>', 'GitHub <span class="count">10</span>'),
-                  ('九个网页，九个正在运转的小世界。', '十个网页，十个正在运转的小世界。'),
-                  ('9 个作品 / 每格一段实机录屏', '10 个作品 / 每格一段实机录屏'),
-                  ('<strong id="grid-title">九个窗口</strong>', '<strong id="grid-title">十个窗口</strong>'),
-                  ("lede: '九个网页，九个正在运转的小世界。'", "lede: '十个网页，十个正在运转的小世界。'"),
-                  ("note: '9 个作品 / 每格一段实机录屏'", "note: '10 个作品 / 每格一段实机录屏'"),
-                  ("gridTitle: '九个窗口'", "gridTitle: '十个窗口'"),
-              ]
-              for a, b in reps:
-                  assert a in s, a
-                  s = s.replace(a, b)
-              card = '''    <article class="world" style="--accent:#B8A6FF">
-      <a class="screen" href="https://anti-pretender.github.io/my-little-world/fangyan-baodian/" target="_blank" rel="noopener" aria-label="进入方言开口宝典">
-        <img src="shots/fangyan-baodian.jpg" alt="" loading="lazy" decoding="async">
-        <span class="enter-text">点一下，进入方言开口宝典</span>
-        <span class="go-dot" aria-hidden="true">↗</span>
-      </a>
-      <div class="caption">
-        <div class="cap-top"><span class="num">10</span><h2><a href="https://anti-pretender.github.io/my-little-world/fangyan-baodian/" target="_blank" rel="noopener">方言开口宝典</a></h2><span class="kind">语言学习</span></div>
-        <p class="desc">普通话与合肥、北京、四川、粤语、潮汕五地对照，全站严式 IPA 标音：声调曲线、变调、正音词表与十句练习。</p>
-        <div class="cap-bottom"><span class="detail">7 个页面 · 全站严式 IPA</span><a class="open-link" href="https://anti-pretender.github.io/my-little-world/fangyan-baodian/" target="_blank" rel="noopener">进入网站 ↗</a></div>
-      </div>
-    </article>
-
-'''
-              marker = '<div class="panel" id="panel-cloudflare"'
-              idx = s.index(marker)
-              pos = s.rfind('</article>', 0, idx)
-              assert pos > 0
-              pos += len('</article>')
-              s = s[:pos] + '\n\n' + card + s[pos:]
-              p.write_text(s, encoding='utf-8')
-              print('card inserted')
-          PY
-      - name: Commit
+      - name: Commit page and thumbnail
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add my-little-world/fangyan-baodian/index.html my-little-world/shots/fangyan-baodian.jpg my-little-world/index.html
+          git add my-little-world/fangyan-baodian/index.html my-little-world/shots/fangyan-baodian.jpg
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -m "feat(my-little-world): add 方言开口宝典 page"
           git push
