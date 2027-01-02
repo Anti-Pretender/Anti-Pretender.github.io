@@ -1,0 +1,43 @@
+name: sync-sandwich
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sync-sandwich.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-sandwich
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch page, thumbnail, and card injector
+        run: |
+          set -euo pipefail
+          mkdir -p my-little-world/sandwich-recipes my-little-world/shots
+          curl -fsSL --retry 3 --max-time 180 -o my-little-world/sandwich-recipes/index.html "https://aka.doubaocdn.com/s/Ov7YKImrRH"
+          curl -fsSL --retry 3 --max-time 180 -o my-little-world/shots/sandwich-recipes.jpg "https://aka.doubaocdn.com/s/p4SqbRaZbr"
+          curl -fsSL --retry 3 --max-time 60 -o /tmp/inject_sandwich_card.py "https://aka.doubaocdn.com/s/VuycZFilAH"
+          test "$(wc -c < my-little-world/sandwich-recipes/index.html)" -gt 100000
+          test "$(wc -c < my-little-world/shots/sandwich-recipes.jpg)" -gt 50000
+          grep -q "My pantry sandwiches" my-little-world/sandwich-recipes/index.html
+          grep -q "heat-key" my-little-world/sandwich-recipes/index.html
+          grep -q "dev-fab" my-little-world/sandwich-recipes/index.html
+          python3 /tmp/inject_sandwich_card.py
+          ls -lh my-little-world/sandwich-recipes/index.html my-little-world/shots/sandwich-recipes.jpg my-little-world/index.html
+      - name: Commit page, thumbnail, and portal card
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add my-little-world/sandwich-recipes/index.html my-little-world/shots/sandwich-recipes.jpg my-little-world/index.html
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "feat(my-little-world): add 三明治照着做 page and card"
+          git push
