@@ -1,0 +1,2393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" id="metaTheme" content="#FBF7F2">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Lexend:wght@400;600;700&family=Nunito+Sans:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Sans:wght@400;600;700&display=swap">
+<title>My Pantry Sandwiches · Cook-Along</title>
+<style>
+  :root{
+    --bg:#FBF7F2; --card:#FFFFFF; --ink:#241E1A; --sub:#7A6C62;
+    --line:#EDE3D9; --red:#B4442E; --red-soft:#FBEDE8;
+    --green:#2F6B4F; --green-soft:#EAF2EC; --amber:#B07A22; --amber-soft:#FBF1DF;
+    --muted:#B7ABA0; --muted-2:#CCBFB3;
+    --font-body:'Lexend',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
+    --lq-deep:#2E5E8C; --lq-idle:rgba(46,94,140,.20); --lq-tint:rgba(255,255,255,.26); --lq-shadow:rgba(46,94,140,.32); --lq-pulse:rgba(46,94,140,.22);
+    --ts:1.15;
+    --tm-bg:#E3EEF8; --tm-rgb:227,238,248; --tm-grad:#C9DFF3; --tm-hbd:#C2D8EC;
+    --tm-card:#FCFDFF; --tm-card-bd:#D3E1EF; --tm-tab:#F4F9FE; --tm-tab-bd:#CCDDEE;
+    --tm-tips:#DCECF9; --tm-tips-bd:#C3DAEE; --tm-hero-bd:#C8DCEE; --tm-reset:#F6FAFE; --tm-reset-bd:#CCDDEE;
+    --tm-chip:#E3EEF8; --tm-chip-ink:#234C72; --tm-chip-bd:#C6DBEE; --tm-frame:rgba(46,94,140,.55); --tm-deep:#2E5E8C;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  [hidden]{display:none !important;}
+  html,body{margin:0; padding:0;}
+  body{
+    background-color:var(--bg); color:var(--ink);
+    font-family:var(--font-body);
+    font-size:17px; line-height:1.65;
+    padding-bottom:48px;
+    transition:background-color .55s ease;
+  }
+
+  /* ===== whole-page look while any timer is active ===== */
+  body.timer-active{
+    background-color:var(--tm-bg);
+    background-image:radial-gradient(115% 58% at 50% 0%, var(--tm-grad) 0%, rgba(var(--tm-rgb),0) 64%);
+    background-attachment:fixed;
+  }
+  body.timer-active::before{
+    content:""; position:fixed; top:0; left:0; width:100vw; height:100vh;
+    pointer-events:none; z-index:55;
+    box-shadow:inset 0 0 0 4px var(--tm-frame);
+  }
+  body.timer-active header{background:rgba(var(--tm-rgb),.94); border-bottom-color:var(--tm-hbd);}
+  body.timer-active .card{background:var(--tm-card); border-color:var(--tm-card-bd);}
+  body.timer-active .tab:not(.on){background:var(--tm-tab); border-color:var(--tm-tab-bd);}
+  body.timer-active .tips{background:var(--tm-tips); border-color:var(--tm-tips-bd);}
+  body.timer-active .hero{border-color:var(--tm-hero-bd);}
+  body.timer-active .reset{background:var(--tm-reset); border-color:var(--tm-reset-bd);}
+
+  header{
+    position:sticky; top:0; z-index:30;
+    background:rgba(251,247,242,.95);
+    -webkit-backdrop-filter:saturate(180%) blur(12px);
+    backdrop-filter:saturate(180%) blur(12px);
+    border-bottom:1px solid var(--line);
+    padding:10px 16px 0;
+    transition:background-color .55s ease, border-color .55s ease;
+  }
+  .hd-title{font-size:15px; font-weight:600; letter-spacing:.04em; color:var(--sub); margin:0 0 8px;}
+  .tabs{display:flex; gap:8px; padding-bottom:10px; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none;}
+  .tabs::-webkit-scrollbar{display:none;}
+  .tab{
+    flex:0 0 auto; white-space:nowrap;
+    display:inline-flex; align-items:center; gap:5px;
+    border:1px solid var(--line); background:#fff; color:var(--sub);
+    padding:7px 12px; border-radius:12px; font-size:14.5px; font-weight:600;
+    font-family:inherit; cursor:pointer; transition:.18s; line-height:1.25;
+  }
+  .tab.on{background:var(--ink); border-color:var(--ink); color:#fff;}
+  .tab-pic{
+    flex:0 0 22px; width:22px; height:22px; border-radius:6px; object-fit:cover;
+    border:1px solid rgba(0,0,0,.08); display:block;
+  }
+  .tab.on .tab-pic{border-color:rgba(255,255,255,.35);}
+
+  /* ===== running-timer strip (only appears while a timer is active) ===== */
+  .timer-strip{display:flex; gap:8px; overflow-x:auto; padding:0 0 10px; scrollbar-width:none;}
+  .timer-strip::-webkit-scrollbar{display:none;}
+  .tchip{
+    flex:0 0 auto; display:inline-flex; align-items:center; gap:6px;
+    border-radius:999px; padding:6px 12px; font-family:inherit;
+    font-size:13px; font-weight:650; cursor:pointer; white-space:nowrap;
+    border:1px solid transparent;
+    transition:background-color .25s, color .25s, border-color .25s;
+  }
+  .tchip .dot{width:7px; height:7px; border-radius:50%; background:currentColor; opacity:.75;}
+  .tchip b{font-variant-numeric:tabular-nums; font-weight:700;}
+  .tchip.running{background:var(--tm-chip); color:var(--tm-chip-ink); border-color:var(--tm-chip-bd);}
+  .tchip.paused{background:var(--amber-soft); color:#7C5210; border-color:#EAD3A4;}
+  .tchip.done{background:var(--tm-deep); color:#fff; border-color:var(--tm-deep);}
+
+  main{padding:16px 16px 0; max-width:640px; margin:0 auto;}
+  .view{display:none;}
+  .view.on{display:block; animation:fade .22s ease;}
+  @keyframes fade{from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:none;}}
+
+  h2{font-size:23px; margin:2px 0 4px; letter-spacing:-.01em; line-height:1.3;}
+  .sub{color:var(--sub); font-size:14px; margin:0 0 14px;}
+
+  /* ===== meal photo at the top of each recipe ===== */
+  .hero{
+    margin:0 0 14px; border-radius:16px; overflow:hidden;
+    border:1px solid var(--line); background:#EFE5D8;
+    box-shadow:0 6px 18px rgba(60,40,20,.07);
+  }
+  .hero img{display:block; width:100%; aspect-ratio:16/9; object-fit:cover; object-position:center 56%;}
+
+  .badges{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px;}
+  .badge{
+    display:inline-flex; align-items:center; gap:6px;
+    background:#fff; border:1px solid var(--line); border-radius:999px;
+    padding:5px 12px; font-size:13px; color:#5A4E46;
+  }
+  .badge b{font-weight:700; color:var(--ink);}
+
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:16px;
+    padding:16px 16px 8px; margin-bottom:18px;
+    transition:background-color .55s ease, border-color .55s ease;
+  }
+  .card-h{display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:2px 10px; margin-bottom:10px;}
+  .card-h h3{margin:0; font-size:16px; letter-spacing:.02em;}
+  .card-h span{font-size:12px; color:var(--sub); white-space:nowrap;}
+
+  /* ===== check-off rows with a soft fade ===== */
+  ul.ing{list-style:none; margin:0; padding:0;}
+  ul.ing li{
+    display:flex; align-items:flex-start; gap:10px;
+    padding:9px 8px; margin:0 -8px; border-radius:10px;
+    border-bottom:1px dashed var(--line);
+    cursor:pointer; transition:background-color .5s ease;
+  }
+  ul.ing li:last-child{border-bottom:0;}
+  .box{
+    flex:0 0 20px; width:20px; height:20px; margin-top:3px;
+    border:1.5px solid #CDBFAF; border-radius:6px; position:relative;
+    transition:background-color .3s ease, border-color .3s ease, box-shadow .3s ease;
+  }
+  li.done .box{background:var(--green); border-color:var(--green); animation:popSmall .42s ease;}
+  li.done .box::after{
+    content:""; position:absolute; left:6px; top:2px;
+    width:5px; height:10px; border:solid #fff; border-width:0 2px 2px 0;
+    transform:rotate(45deg); animation:drawCheck .32s ease .06s both;
+  }
+  @keyframes drawCheck{from{opacity:0; transform:rotate(45deg) scale(.4);} to{opacity:1; transform:rotate(45deg) scale(1);}}
+
+  .name,.name small,.ltxt,.step-body .note{transition:color .5s ease, opacity .5s ease;}
+  .name,.ltxt{
+    text-decoration:line-through;
+    text-decoration-color:transparent;
+    text-decoration-thickness:1.5px;
+    transition:color .5s ease, opacity .5s ease, text-decoration-color .55s ease;
+  }
+  .iemo{margin-right:4px;}
+  .name{flex:1; font-size:16px;}
+  .name small{display:block; font-size:12.5px; color:var(--sub); line-height:1.5; text-decoration:none;}
+  .qty{color:var(--sub); font-size:14px; white-space:nowrap; padding-left:8px; transition:color .5s ease, opacity .5s ease;}
+  li.done .name{color:var(--muted); opacity:.72; text-decoration-color:rgba(140,124,110,.78);}
+  li.done .name small{color:var(--muted-2); opacity:.5;}
+  li.done .qty{color:var(--muted-2); opacity:.5;}
+
+  /* ===== heat highlights: solid warm = needs heat, striped gold = optional heat ===== */
+  ul.ing li.heat{
+    background:linear-gradient(90deg,#FFE7CC 0%,#FFF4E4 90%);
+    box-shadow:inset 4px 0 0 #DB7722;
+  }
+  ul.ing li.heat-opt{
+    background:repeating-linear-gradient(135deg,#FFE6C0 0 8px,#FFF6E8 8px 16px);
+    box-shadow:inset 4px 0 0 rgba(219,119,34,.55);
+  }
+  ul.ing li.heat.done{
+    background:linear-gradient(90deg,rgba(255,231,204,.45) 0%,rgba(255,244,228,.25) 92%);
+    box-shadow:inset 4px 0 0 rgba(219,119,34,.35);
+  }
+  ul.ing li.heat-opt.done{
+    background:repeating-linear-gradient(135deg,rgba(255,230,192,.4) 0 8px,rgba(255,246,232,.22) 8px 16px);
+    box-shadow:inset 4px 0 0 rgba(219,119,34,.25);
+  }
+  .heat-key{display:flex; flex-wrap:wrap; align-items:center; gap:5px 12px; margin:-2px 0 9px; font-size:12.5px; line-height:1.35; color:var(--sub);}
+  .heat-key .hk{display:inline-flex; align-items:center; gap:5px; white-space:nowrap;}
+  .heat-key .hk-sw{flex:0 0 16px; width:16px; height:16px; border-radius:5px; display:inline-block;}
+  .heat-key .hk-hot{background:linear-gradient(90deg,#FFE7CC,#FFF4E4); box-shadow:inset 3px 0 0 #DB7722, 0 0 0 1px #F0D2AC;}
+  .heat-key .hk-opt{background:repeating-linear-gradient(135deg,#FFE6C0 0 4px,#FFF6E8 4px 8px); box-shadow:inset 3px 0 0 rgba(219,119,34,.55), 0 0 0 1px #EFD9B8;}
+  .heat-key .hk-note{color:var(--sub);}
+  .chip.heat:not(.on){
+    background:linear-gradient(90deg,#FFE7CC,#FFF4E4); border-color:#F0D2AC; color:#5A4634;
+    box-shadow:inset 3px 0 0 #DB7722;
+  }
+  .chip.heat-opt:not(.on){
+    background:repeating-linear-gradient(135deg,#FFE6C0 0 7px,#FFF6E8 7px 14px); border-color:#EFD9B8; color:#5A4634;
+    box-shadow:inset 3px 0 0 rgba(219,119,34,.55);
+  }
+  .chip.heat small, .chip.heat-opt small{color:#8A6A4A;}
+
+  li.done{animation:doneWash .9s ease-out;}
+  @keyframes doneWash{0%{background-color:rgba(47,107,79,.16);} 100%{background-color:rgba(47,107,79,0);}}
+
+  ol.steps{list-style:none; margin:0; padding:0; counter-reset:s;}
+  ol.steps li{
+    counter-increment:s;
+    display:flex; gap:12px;
+    padding:12px 8px; margin:0 -8px; border-radius:10px;
+    border-bottom:1px solid var(--line);
+    cursor:pointer; transition:background-color .5s ease;
+  }
+  ol.steps li:last-child{border-bottom:0;}
+  ol.steps li::before{
+    content:counter(s);
+    flex:0 0 26px; width:26px; height:26px; margin-top:1px;
+    background:var(--red-soft); color:var(--red);
+    border-radius:50%; font-size:14px; font-weight:700;
+    display:flex; align-items:center; justify-content:center;
+    transition:background-color .35s ease, color .35s ease;
+  }
+  ol.steps li.done::before{content:"✓"; background:var(--green); color:#fff; animation:popSmall .42s ease;}
+  @keyframes popSmall{0%{transform:scale(1);} 42%{transform:scale(1.22);} 100%{transform:scale(1);}}
+  .step-body{flex:1; min-width:0; position:relative;}
+  .step-body.has-timer{padding-right:96px; min-height:124px;}
+  body[data-tvis="bar"] .step-body.has-timer{min-height:132px;}
+  body[data-tvis="dots"] .step-body.has-timer{min-height:148px;}
+  body[data-tvis="hourglass"] .step-body.has-timer{min-height:168px;}
+
+  /* each sentence of a step sits on its own short line with an emoji */
+  .lines{display:flex; flex-direction:column; gap:6px;}
+  .line{display:flex; align-items:flex-start; gap:8px;}
+  .line .emo{flex:0 0 22px; width:22px; text-align:center; font-size:17px; line-height:1.55; transition:opacity .5s ease, filter .5s ease;}
+  .line .ltxt{flex:1; min-width:0; font-size:15.5px; line-height:1.55; overflow-wrap:anywhere;}
+  .ltxt b{font-weight:650;}
+  .line .ltxt .t{font-size:12px;}
+  .step-body .note{display:block; color:var(--sub); font-size:14px; margin-top:8px;}
+  li.done .ltxt{color:var(--muted); opacity:.8; text-decoration-color:rgba(140,124,110,.78);}
+  li.done .line .emo{opacity:.45; filter:grayscale(.7);}
+  li.done .step-body .note{color:var(--muted-2); opacity:.5;}
+  li.done .timer-row{opacity:.55;}
+  .t{
+    display:inline-block; background:var(--amber); color:#fff;
+    font-size:12px; font-weight:700; padding:1px 8px; border-radius:6px;
+    margin:0 2px; vertical-align:1px;
+    transition:opacity .5s ease, filter .5s ease;
+  }
+  li.done .t{opacity:.55; filter:grayscale(.35);}
+
+  li.flash{box-shadow:inset 0 0 0 2px #E4C58E; transition:box-shadow .4s ease;}
+
+  /* ===== big side timer widget (with 5 switchable countdown visuals) ===== */
+  .timer-row{
+    position:absolute; top:0; right:0; width:86px; margin:0;
+    display:flex; flex-direction:column; align-items:center; gap:5px;
+    z-index:2; cursor:default; transition:opacity .4s ease;
+  }
+  .tw-top{position:relative; width:76px; height:76px; display:flex; align-items:center; justify-content:center;}
+  .timer-btn{
+    position:relative; overflow:hidden;
+    width:76px; height:76px; padding:0; border-radius:50%;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+    border:1.5px solid #E3D2BE; background:#FFFBF5; color:#5A4634;
+    font-family:inherit; cursor:pointer;
+    box-shadow:0 2px 7px rgba(90,70,50,.08);
+    transition:background-color .25s, border-color .25s, color .25s, box-shadow .25s, transform .15s;
+  }
+  .timer-btn:active{transform:scale(.96);}
+  .timer-btn > span{position:relative; z-index:1;}
+  .timer-btn .tb-ico{font-size:21px; line-height:1; margin-bottom:1px;}
+  .timer-btn .tb-text{font-size:14.5px; font-weight:700; line-height:1.05; font-variant-numeric:tabular-nums; letter-spacing:-.01em;}
+  .timer-btn.running{background:var(--green); border-color:var(--green); color:#fff; box-shadow:0 5px 16px rgba(47,107,79,.30);}
+  .timer-btn.paused{background:#FBF1DF; border-color:#E2C48F; color:#8A5A12; box-shadow:0 4px 12px rgba(176,122,34,.18);}
+  .timer-btn.done{background:var(--green); border-color:var(--green); color:#fff; animation:bellPulse .7s ease-in-out 3;}
+  @keyframes bellPulse{0%,100%{box-shadow:0 0 0 0 rgba(47,107,79,0);} 50%{box-shadow:0 0 0 8px var(--pulse, rgba(47,107,79,.20));}}
+  .tstate{
+    font-size:10.5px; font-weight:700; letter-spacing:.04em; line-height:1.15;
+    color:var(--sub); text-align:center; max-width:86px; white-space:nowrap;
+    transition:color .25s ease;
+  }
+  .timer-row.running .tstate{color:var(--green);}
+  .timer-row.paused .tstate{color:#8A5A12;}
+  .timer-row.done .tstate{color:var(--green);}
+  .timer-tools{display:flex; justify-content:center; gap:4px;}
+  .mini{
+    border:1px solid var(--line); background:#fff; color:var(--sub);
+    font-family:inherit; font-size:11px; font-weight:650; line-height:1.2;
+    padding:4px 7px; border-radius:999px; cursor:pointer;
+    transition:border-color .2s, color .2s, opacity .2s;
+  }
+  .mini:hover{border-color:#D6C4AF; color:var(--ink);}
+  .mini:disabled{opacity:.35; cursor:default;}
+
+  /* --- countdown visual 1: ring around the round button --- */
+  .tv-ring{
+    display:none; position:absolute; top:-5px; left:-5px; width:86px; height:86px;
+    pointer-events:none; z-index:2;
+  }
+  .tv-ring svg{display:block; width:100%; height:100%; transform:rotate(-90deg);}
+  .tv-ring circle{fill:none; stroke-width:4.2; stroke-linecap:round;}
+  .tv-ring .ring-bg{stroke:#E9DED2;}
+  .tv-ring .ring-fg{stroke:var(--green); stroke-dasharray:238.76; stroke-dashoffset:0; transition:stroke-dashoffset .25s linear, stroke .3s ease, opacity .3s ease;}
+  .timer-row.idle .tv-ring .ring-fg{opacity:.62;}
+  .timer-row.paused .tv-ring .ring-fg{stroke:#D9A64A;}
+  .timer-row.done .tv-ring .ring-fg{opacity:.35;}
+  body[data-tvis="ring"] .tv-ring{display:block;}
+
+  /* --- countdown visual 2: thin bar under the button --- */
+  .tv-bar{display:none; width:74px; height:6px; border-radius:999px; background:#E9DED2; overflow:hidden;}
+  .tv-bar i{
+    display:block; height:100%; width:100%; border-radius:999px;
+    background:linear-gradient(90deg,#4E9370,#2F6B4F);
+    transition:width .25s linear, background .3s ease, opacity .3s ease;
+  }
+  .timer-row.idle .tv-bar i{opacity:.55;}
+  .timer-row.paused .tv-bar i{background:#D9A64A;}
+  body[data-tvis="bar"] .tv-bar{display:block;}
+
+  /* --- countdown visual 3: 10 dots (2 rows of 5) --- */
+  .tv-dots{display:none; width:56px; flex-wrap:wrap; justify-content:center; gap:4px; padding:2px 0 1px;}
+  .tv-dots i{
+    width:7px; height:7px; border-radius:50%; background:#E4D8CB;
+    transition:background-color .25s ease, transform .25s ease;
+  }
+  .tv-dots i.on{background:var(--green);}
+  .timer-row.idle .tv-dots i.on{opacity:.6;}
+  .timer-row.paused .tv-dots i.on{background:#D9A64A;}
+  body[data-tvis="dots"] .tv-dots{display:flex;}
+
+  /* --- countdown visual 4: hourglass that drains --- */
+  .tv-hourglass{display:none; padding:2px 0 1px;}
+  .hg{position:relative; width:30px; height:38px;}
+  .hg-glass{position:absolute; left:0; width:30px; height:16px; background:#F3E9DD; overflow:hidden;}
+  .hg-g-top{top:2px; clip-path:polygon(0 0,100% 0,57% 100%,43% 100%);}
+  .hg-g-bot{bottom:2px; clip-path:polygon(43% 0,57% 0,100% 100%,0 100%);}
+  .hg-sand{
+    position:absolute; left:0; right:0; bottom:0; display:block;
+    background:linear-gradient(180deg,#DDA654,#B07628);
+    transition:height .25s linear, filter .3s ease;
+  }
+  .hg-s-top{height:100%;}
+  .hg-s-bot{height:0%;}
+  .timer-row.idle .hg-sand{filter:saturate(.7);}
+  .timer-row.paused .hg-sand{filter:saturate(.45) hue-rotate(18deg);}
+  .hg-neck{position:absolute; left:50%; top:17px; width:2px; height:4px; margin-left:-1px; border-radius:1px; background:#D9A24F; opacity:.85;}
+  .hg-cap{position:absolute; left:1px; right:1px; height:3px; border-radius:2px; background:#8C7863;}
+  .hg-cap-top{top:0;}
+  .hg-cap-bot{bottom:0;}
+  body[data-tvis="hourglass"] .tv-hourglass{display:block;}
+
+  /* --- countdown visual 5: liquid level inside the round button --- */
+  .tv-liquid{
+    display:none; position:absolute; left:0; right:0; bottom:0; height:100%;
+    background:rgba(47,107,79,.20); z-index:0; pointer-events:none;
+    transition:height .25s linear, background-color .3s ease;
+  }
+  body[data-tvis="liquid"] .timer-btn{background:#FFFBF5;}
+  body[data-tvis="liquid"] .timer-btn.running{background:var(--lq-deep); border-color:var(--lq-deep); box-shadow:0 5px 16px var(--lq-shadow);}
+  body[data-tvis="liquid"] .timer-btn.done{background:var(--lq-deep); border-color:var(--lq-deep); --pulse:var(--lq-pulse);}
+  body[data-tvis="liquid"] .timer-btn .tv-liquid{background:var(--lq-idle);}
+  body[data-tvis="liquid"] .timer-btn.running .tv-liquid{background:var(--lq-tint);}
+  body[data-tvis="liquid"] .timer-btn.paused .tv-liquid{background:rgba(176,122,34,.22);}
+  body[data-tvis="liquid"] .timer-btn.done .tv-liquid{background:rgba(255,255,255,.08);}
+  body[data-tvis="liquid"] .timer-row.running .tstate,
+  body[data-tvis="liquid"] .timer-row.done .tstate{color:var(--lq-deep);}
+  body[data-tvis="liquid"] .tv-liquid{display:block;}
+
+  .t-vis{display:flex; align-items:center; justify-content:center; width:100%;}
+
+  .tips{background:var(--green-soft); border:1px solid #D6E4D9; border-radius:16px; padding:14px 16px; margin-bottom:18px; transition:background-color .55s ease, border-color .55s ease;}
+  .tips h3{margin:0 0 8px; font-size:15px; color:var(--green);}
+  .tips ul{margin:0; padding-left:18px;}
+  .tips li{margin:6px 0; font-size:15px;}
+
+  .foot{color:var(--sub); font-size:13px; text-align:center; padding:6px 0 24px;}
+  .reset{
+    display:block; margin:0 auto; background:#fff; border:1px solid var(--line);
+    color:var(--sub); font-family:inherit; font-size:13px;
+    padding:9px 18px; border-radius:999px; cursor:pointer;
+  }
+
+  /* ===== build-your-own chips ===== */
+  .grp{margin:0 0 14px;}
+  .grp:last-child{margin-bottom:6px;}
+  .grp-h{display:flex; align-items:baseline; justify-content:space-between; margin:0 0 8px;}
+  .grp-h h4{margin:0; font-size:15px; letter-spacing:.02em;}
+  .grp-h em{font-style:normal; font-size:12px; color:var(--sub);}
+  .chips{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{
+    border:1px solid var(--line); background:#fff; color:#4B4038;
+    border-radius:999px; padding:7px 13px; font-size:14px; line-height:1.2;
+    font-family:inherit; cursor:pointer; transition:.15s;
+  }
+  .chip small{font-size:11.5px; color:var(--sub); margin-left:4px;}
+  .chip.on{background:var(--ink); border-color:var(--ink); color:#fff;}
+  .chip.on small{color:#CFC3B8;}
+
+  .build{
+    position:sticky; bottom:10px; z-index:10;
+    background:var(--ink); color:#FFF8F1; border-radius:16px;
+    padding:14px 16px 13px; margin:6px 0 18px;
+    box-shadow:0 8px 24px rgba(36,30,26,.18);
+  }
+  .build h3{margin:0 0 6px; font-size:13px; letter-spacing:.08em; color:#D8C7B8; font-weight:600; text-transform:uppercase;}
+  .build p{margin:0; font-size:15px; line-height:1.6;}
+  .build .k{color:#F0BE7A; font-size:12.5px; letter-spacing:.06em; text-transform:uppercase; margin-top:7px;}
+  .build .v{color:#FFF8F1; font-size:15px; line-height:1.55;}
+  .build .empty{color:#C8B8A8;}
+  .build .order{color:#C8B8A8; font-size:13px; margin-top:9px;}
+
+  /* ===== developer bubble + panel (vibe-coding tools, not part of the recipe UI) ===== */
+  .dev-fab{
+    position:fixed; right:14px; bottom:calc(108px + env(safe-area-inset-bottom, 0px));
+    z-index:70; width:50px; height:50px; border-radius:50%;
+    border:1px solid rgba(255,255,255,.16); background:#241E1A; color:#FFF8F1;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    font-family:inherit; font-size:8.5px; font-weight:700; letter-spacing:.14em; line-height:1.1;
+    box-shadow:0 8px 22px rgba(36,30,26,.28); cursor:pointer; opacity:.92;
+    transition:transform .18s ease, background-color .2s, opacity .2s;
+  }
+  .dev-fab .fab-ico{font-size:17px; letter-spacing:0; line-height:1; margin-bottom:1px;}
+  .dev-fab.open{background:var(--red); transform:scale(1.04); opacity:1;}
+  .dev-panel{
+    position:fixed; right:12px; bottom:calc(168px + env(safe-area-inset-bottom, 0px));
+    z-index:80; width:min(362px, calc(100vw - 24px));
+    max-height:calc(100vh - 196px); max-height:calc(100dvh - 196px);
+    overflow-y:auto; -webkit-overflow-scrolling:touch;
+    background:#231D19; color:#F7EFE6; border:1px solid rgba(255,255,255,.12);
+    border-radius:18px; padding:14px 14px 12px;
+    box-shadow:0 16px 44px rgba(0,0,0,.38);
+    font-size:13.5px; line-height:1.5;
+  }
+  .dev-h{display:flex; align-items:center; justify-content:space-between; gap:10px;}
+  .dev-h b{font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:#D8C7B8;}
+  .dev-close{
+    width:28px; height:28px; border-radius:50%; border:1px solid rgba(255,255,255,.16);
+    background:rgba(255,255,255,.06); color:#F7EFE6; font-family:inherit; font-size:14px; cursor:pointer; line-height:1;
+  }
+  .dev-sub{margin:0 0 8px; font-size:11px; color:#B8A99B; line-height:1.45;}
+  .dev-sec{border-top:1px solid rgba(255,255,255,.10); padding:10px 0 8px;}
+  .dev-t{font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:#D8C7B8; margin-bottom:7px; font-weight:700;}
+  .dev-sounds{display:flex; flex-direction:column; gap:5px;}
+  .dev-sound{display:flex; align-items:center; gap:7px; padding:6px 7px; border-radius:10px; border:1px solid transparent; background:rgba(255,255,255,.04);}
+  .dev-sound.on{background:rgba(47,107,79,.34); border-color:rgba(126,196,160,.55);}
+  .dev-s-emo{flex:0 0 24px; text-align:center; font-size:17px; line-height:1;}
+  .dev-s-info{flex:1; min-width:0; display:flex; flex-direction:column;}
+  .dev-s-info b{font-size:12.5px; font-weight:700; line-height:1.25;}
+  .dev-s-info small{font-size:10.5px; color:#B8A99B; line-height:1.35; display:block;}
+  .dev-play,.dev-use,.dev-mini,.dev-opt{
+    font-family:inherit; cursor:pointer; color:#F7EFE6; background:rgba(255,255,255,.09);
+    border:1px solid rgba(255,255,255,.16); border-radius:999px;
+    transition:background-color .2s, border-color .2s, color .2s;
+  }
+  .dev-play{flex:0 0 30px; width:30px; height:30px; padding:0; font-size:12px; line-height:1;}
+  .dev-play.playing{background:var(--red); border-color:var(--red);}
+  .dev-use{padding:5px 9px; font-size:11px; font-weight:650; white-space:nowrap;}
+  .dev-sound.on .dev-use{background:#3C8664; border-color:#3C8664; color:#fff;}
+  .dev-opts{display:flex; flex-wrap:wrap; gap:6px;}
+  .dev-opt{padding:6px 11px; font-size:12.5px; font-weight:600;}
+  .dev-opt.on{background:#F7EFE6; border-color:#F7EFE6; color:#231D19;}
+  .dev-opts-grid .dev-opt{flex:1 1 30%; text-align:center; padding:7px 4px; white-space:nowrap;}
+  .dev-lqc{display:grid; grid-template-columns:repeat(3,1fr); gap:7px;}
+  .lc-opt{
+    display:flex; flex-direction:column; align-items:center; gap:5px; padding:8px 3px 6px;
+    border-radius:12px; border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.05);
+    color:#F7EFE6; font-family:inherit; font-size:10.5px; font-weight:600; line-height:1.2; cursor:pointer;
+    transition:background-color .2s, border-color .2s;
+  }
+  .lc-opt.on{background:rgba(255,255,255,.15); border-color:#F7EFE6;}
+  .lc-ball{
+    position:relative; width:34px; height:34px; border-radius:50%; overflow:hidden;
+    background:var(--deep); box-shadow:0 3px 9px var(--shadow);
+  }
+  .lc-ball::after{
+    content:""; position:absolute; left:-12%; right:-12%; bottom:-3px; height:60%;
+    background:var(--tint); border-radius:46% 54% 0 0 / 20% 24% 0 0;
+  }
+  .dev-range{
+    flex:1; min-width:0; height:26px; margin:0; background:transparent; cursor:pointer;
+    -webkit-appearance:none; appearance:none; accent-color:#F7EFE6; touch-action:pan-y;
+  }
+  .dev-range::-webkit-slider-runnable-track{height:6px; border-radius:999px; background:rgba(255,255,255,.18);}
+  .dev-range::-webkit-slider-thumb{
+    -webkit-appearance:none; appearance:none; width:22px; height:22px; border-radius:50%;
+    background:#F7EFE6; border:2px solid #231D19; margin-top:-8px; box-shadow:0 2px 6px rgba(0,0,0,.4);
+  }
+  .dev-range::-moz-range-track{height:6px; border-radius:999px; background:rgba(255,255,255,.18);}
+  .dev-range::-moz-range-thumb{width:20px; height:20px; border-radius:50%; background:#F7EFE6; border:2px solid #231D19;}
+  .dev-aa{flex:0 0 auto; font-size:11px; font-weight:700; color:#B8A99B; line-height:1;}
+  .dev-aa-big{font-size:17px; color:#F7EFE6;}
+  .dev-sizeval{flex:0 0 auto; min-width:92px; text-align:right; font-size:11.5px; font-weight:700; color:#F0BE7A; font-variant-numeric:tabular-nums; white-space:nowrap;}
+  .dev-row{display:flex; align-items:center; justify-content:space-between; gap:8px;}
+  .dev-status{font-size:11.5px; color:#F0BE7A; font-weight:600; line-height:1.35;}
+  .dev-status.on{color:#8FD3AE;}
+  .dev-mini{padding:6px 11px; font-size:11.5px; font-weight:650; white-space:nowrap;}
+  .dev-credit{margin:6px 0 0; border-top:1px solid rgba(255,255,255,.10); padding-top:8px; font-size:10px; color:#9D8F82; line-height:1.45;}
+
+  @media (max-width:420px){
+    main{padding-left:12px; padding-right:12px;}
+    header{padding-left:12px; padding-right:12px;}
+    .card{padding:14px 14px 6px;}
+    ol.steps li{gap:10px; padding:12px 6px; margin:0 -6px;}
+    ol.steps li::before{flex-basis:24px; width:24px; height:24px; font-size:13px;}
+    .step-body.has-timer{padding-right:88px; min-height:120px;}
+    body[data-tvis="bar"] .step-body.has-timer{min-height:128px;}
+    body[data-tvis="dots"] .step-body.has-timer{min-height:144px;}
+    body[data-tvis="hourglass"] .step-body.has-timer{min-height:164px;}
+    .timer-row{width:80px;}
+    .tw-top{width:72px; height:72px;}
+    .timer-btn{width:72px; height:72px;}
+    .timer-btn .tb-ico{font-size:19px;}
+    .timer-btn .tb-text{font-size:13.5px;}
+    .tv-ring{width:80px; height:80px; top:-4px; left:-4px;}
+    .line .ltxt{font-size:15px;}
+    .hero img{aspect-ratio:16/9;}
+  }
+</style>
+</head>
+<body data-tvis="ring">
+
+<audio id="bellAudio" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UTNjbYCA7oAz6xxzgkfcg9YAnMh" preload="auto"></audio>
+
+<header>
+  <p class="hd-title">My pantry sandwiches · cook-along</p>
+  <div class="tabs">
+    <button class="tab on" type="button" data-view="v0">🧺 ⓪ Pantry</button>
+    <button class="tab" type="button" data-view="v1"><img class="tab-pic" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Hl4rbwDZ5ooBl3xLOEjczn93nIh" alt="">① Chicken Panini</button>
+    <button class="tab" type="button" data-view="v2"><img class="tab-pic" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Rrzdbf9uvoT0qYxYlavcFPY9nAh" alt="">② Herb Pepper Chicken</button>
+    <button class="tab" type="button" data-view="v3"><img class="tab-pic" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VKvPbskDNoDa4DxQ3O1cOexFnDc" alt="">③ Croissant &amp; Egg</button>
+    <button class="tab" type="button" data-view="v4"><img class="tab-pic" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VjG8bAHC3o73xLxAq3RcwVnYnBh" alt="">④ Egg Salad</button>
+    <button class="tab" type="button" data-view="v5"><img class="tab-pic" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CHRVbWWUDo5WUoxlNgLcdTE4nPg" alt="">⑤ 5-Minute Cold Cut</button>
+    <button class="tab" type="button" data-view="v6"><img class="tab-pic" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CxwcbTYOvoEz9LxZ0yscpRoLnre" alt="">⑥ Double-Decker Club</button>
+    <button class="tab" type="button" data-view="v7">🧩 ⑦ Build Your Own</button>
+  </div>
+  <div class="timer-strip" id="timerStrip" hidden></div>
+</header>
+
+<main>
+
+  <!-- ===== View ⓪: Pantry ===== -->
+  <section class="view on" id="v0">
+    <h2>What I bought</h2>
+    <p class="sub">12 items, sorted into Bread / Protein / Veg / Cheese &amp; Sauce. All 6 recipes below use only these.</p>
+    <div class="heat-key">
+      <span class="hk"><i class="hk-sw hk-hot"></i>Needs cooking 🔥</span>
+      <span class="hk"><i class="hk-sw hk-opt"></i>Optional reheat ♨️</span>
+      <span class="hk-note">plain = no heat</span>
+    </div>
+
+    <div class="badges">
+      <span class="badge">🍞 Bread <b>3 servings</b></span>
+      <span class="badge">🍗 Protein <b>4 kinds</b></span>
+      <span class="badge">🥬 Veg <b>4 kinds</b></span>
+      <span class="badge">🧀 Cheese + mayo <b>plenty</b></span>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h3>Bread</h3><span>1 serving per sandwich</span></div>
+      <ul class="ing">
+        <li><span class="box"></span><span class="name"><span class="iemo">🍞</span>Tricolor quinoa &amp; walnut ciabatta<small>1 pack = 2 rolls, about 80 g each. Chewy, with quinoa and walnut bits.</small></span><span class="qty">2 rolls</span></li>
+        <li class="heat-opt"><span class="box"></span><span class="name"><span class="iemo">🥐</span>French AOP butter croissant<small>Flaky pastry roll. Reheat briefly for the best texture.</small></span><span class="qty">1 · 50 g</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h3>Protein</h3><span>Chicken must be cooked through</span></div>
+      <ul class="ing">
+        <li class="heat"><span class="box"></span><span class="name"><span class="iemo">🍗</span>Sunner chilled chicken thigh steak<small>Raw marinated meat — not ready-to-eat. One piece fills 1–2 sandwiches.</small></span><span class="qty">1 pc · 220 g</span></li>
+        <li class="heat"><span class="box"></span><span class="name"><span class="iemo">🍗</span>Xiang Chef French herb &amp; black pepper chicken thigh steak<small>Also needs cooking. Already seasoned with herbs and black pepper.</small></span><span class="qty">1 pc · 200 g</span></li>
+        <li><span class="box"></span><span class="name"><span class="iemo">🥓</span>Hormel ham slices<small>Ready to eat straight from the pack, about 13 g per slice.</small></span><span class="qty">130 g · ~8–10 slices</span></li>
+        <li class="heat"><span class="box"></span><span class="name"><span class="iemo">🥚</span>Fresh eggs</span><span class="qty">10 eggs</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h3>Vegetables</h3><span>Wash &amp; dry before using</span></div>
+      <ul class="ing">
+        <li><span class="box"></span><span class="name"><span class="iemo">🥬</span>Organic lettuce</span><span class="qty">250 g</span></li>
+        <li><span class="box"></span><span class="name"><span class="iemo">🍅</span>Provence tomatoes<small>About 2–3. Very juicy — cut out the seed jelly so the bread stays crisp.</small></span><span class="qty">~500 g</span></li>
+        <li><span class="box"></span><span class="name"><span class="iemo">🥒</span>Cucumbers<small>About 2–3.</small></span><span class="qty">~700 g</span></li>
+        <li><span class="box"></span><span class="name"><span class="iemo">🧅</span>Xinjiang piyazi (white onion)<small>1 big onion. "Piyazi" is the local word for onion. Raw onion is sharp — soak thin slices in cold water for 5 min.</small></span><span class="qty">~650 g · 1 large</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h3>Cheese &amp; sauce</h3><span>Keep in the fridge</span></div>
+      <ul class="ing">
+        <li><span class="box"></span><span class="name"><span class="iemo">🧀</span>Rich high-calcium cheese slices<small>About 16.6 g per slice. Melts when laid on hot meat.</small></span><span class="qty">10 slices</span></li>
+        <li><span class="box"></span><span class="name"><span class="iemo">🫙</span>Heinz mayonnaise<small>For spreading on bread and mixing into egg salad.</small></span><span class="qty">200 g</span></li>
+      </ul>
+    </div>
+
+    <div class="tips">
+      <h3>Read these three first</h3>
+      <ul>
+        <li>There are only <b>3 bread servings</b> (2 ciabatta + 1 croissant). Recipes ①–⑥ are options, <b>not a to-do list</b>: pick one per meal, each uses 1 bread serving.</li>
+        <li>Both chicken steaks are <b>raw marinated meat</b> and must be cooked through: golden on both sides, no pink in the middle, juices clear.</li>
+        <li>Assumed basics already in the kitchen: <b>salt, black pepper, a little cooking oil, water</b>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== View ①: Pan-Seared Chicken Panini ===== -->
+  <section class="view" id="v1">
+    <h2>Pan-Seared Chicken Panini (Ciabatta)</h2>
+    <p class="sub">Crispy outside, hot and melty inside — the one that tastes closest to a café sandwich.</p>
+
+    <figure class="hero"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Hl4rbwDZ5ooBl3xLOEjczn93nIh" alt="Pan-seared chicken panini on ciabatta, cut in half"></figure>
+
+    <div class="badges">
+      <span class="badge">Total <b>~20 min</b></span>
+      <span class="badge">Difficulty <b>★★☆☆☆</b></span>
+      <span class="badge">Calories <b>~600–700 kcal</b></span>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h3>Ingredients</h3><span>tap a row to check it off</span></div>
+      <div class="heat-key">
+        <span class="hk"><i class="hk-sw hk-hot"></i>Needs heat 🔥</span>
+        <span class="hk-note">plain rows = no heat</span>
+      </div>
+      <ul class="ing">
+        <li class="heat"><span class="box"></span><span class="name"><span class="iemo">🍞</span>Tricolor quinoa &amp; walnut ciabatta<small>cut in half horizontally</small></span><span class="qty">1 roll · 80 g</span></li>
+        <li class="heat"><span class="box"></span><span class="name"><span class="iemo">🍗</span>Sunner chilled chicken thigh steak<small>use half if you have a small appetite</small></span><span class="qty">1 pc · 220 g</span></li>
+        <li class="heat"><span class="box"></span><span class="name"><span class="iemo">🧀</span>Cheese slices</span><span class="qty">2 slices</span></li>
+        <li><span class="box"></span><span class="name"><span class="iemo">🥬</span>Organic lettuce<small>washed &amp; dried</small></span><span class="qty">2–3 leaves</span></li>
+        <li><span class="box"></span><span class="name"><span class="iemo">🍅</span>Provence tomato<small>0.5 cm slices, seeds removed</small></span><span class="qty">2–3 slices</span></li>
+        <li><span class="box"></span><span class="name"><span class="iemo">🥒</span>Cucumber<small>very thin slices</small></span><span class="qty">4–5 slices</span></li>
+        <li><span class="box"></span><span class="name"><span class="iemo">🧅</span>White onion<small>thin rings; soak in cold water 5 min if you don't like the bite</small></span><span class="qty">1–2 rings</span></li>
+        <li><span class="box"></span><span class="name"><span class="iemo">🫙</span>Heinz mayonnaise</span><span class="qty">1 tbsp · ~15 g</span></li>
+        <li><span class="box"></span><span class="name"><span class="iemo">🧂</span>Salt + black pepper</span><span class="qty">a pinch each</span></li>
+        <li><span class="box"></span><span class="name"><span class="iemo">🫗</span>Cooking oil<small>for the pan</small></span><span class="qty">a few drops</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h3>Steps</h3><span>tap the ⏱ button on the side</span></div>
+      <ol class="steps">
+        <li><div class="step-body">
+          <div class="lines">
+            <div class="line"><span class="emo">🧊</span><span class="ltxt">Take the chicken out of the fridge <b>10 min before cooking</b> — the middle shouldn't be ice-cold.</span></div>
+            <div class="line"><span class="emo">🧻</span><span class="ltxt">Press kitchen paper on both sides to soak up surface moisture.</span></div>
+            <div class="line"><span class="emo">🚫</span><span class="ltxt">Don't rinse it — the marinade on the surface is the flavor.</span></div>
+          </div>
+          <span class="t-slot" data-sec="600" data-label="Chicken resting on counter"></span>
+        </div></li>
+        <li><div class="step-body">
+          <div class="lines">
+            <div class="line"><span class="emo">🔪</span><span class="ltxt">Thicker than a finger (~2 cm)? Lay the steak flat on a cutting board.</span></div>
+            <div class="line"><span class="emo">✋</span><span class="ltxt">Put your palm flat on top to hold it steady.</span></div>
+            <div class="line"><span class="emo">🔪</span><span class="ltxt">Hold a long knife parallel to the board, slide into the middle of the thickest edge.</span></div>
+            <div class="line"><span class="emo">🍗</span><span class="ltxt">Saw gently back and forth to open it into 2 thin cutlets — faster to cook, easier to bite.</span></div>
+            <div class="line"><span class="emo">✅</span><span class="ltxt">Already thin? Skip this step.</span></div>
+          </div>
+        </div></li>
+        <li><div class="step-body">
+          <div class="lines">
+            <div class="line"><span class="emo">🍳</span><span class="ltxt">Non-stick pan, <b>medium-low heat</b>.</span></div>
+            <div class="line"><span class="emo">🫗</span><span class="ltxt">Add a few drops of oil (about ½ tsp) and swirl it around.</span></div>
+            <div class="line"><span class="emo">⏲️</span><span class="ltxt">Let the pan warm up for about 1 minute.</span></div>
+            <div class="line"><span class="emo">🔥</span><span class="ltxt">Test: touch one edge of the chicken to the pan — soft sizzle, not a loud pop.</span></div>
+          </div>
+        </div></li>
+        <li><div class="step-body">
+          <div class="lines">
+            <div class="line"><span class="emo">🍗</span><span class="ltxt">Lay the chicken in the pan.</span></div>
+            <div class="line"><span class="emo">🙅</span><span class="ltxt"><b>Don't move it</b> for 4–5 minutes.</span></div>
+            <div class="line"><span class="emo">👀</span><span class="ltxt">Flip when the underside is golden and it slides easily with a spatula.</span></div>
+          </div>
+          <span class="t-slot" data-sec="270" data-label="Sear side 1"></span>
+        </div></li>
+        <li><div class="step-body">
+          <div class="lines">
+            <div class="line"><span class="emo">🥄</span><span class="ltxt">Slide a spatula under the chicken.</span></div>
+            <div class="line"><span class="emo">🔄</span><span class="ltxt">Turn it over once.</span></div>
+            <div class="line"><span class="emo">⏱️</span><span class="ltxt">Cook another 4–5 minutes on the other side.</span></div>
+          </div>
+          <span class="t-slot" data-sec="270" data-label="Sear side 2"></span>
+        </div></li>
+        <li><div class="step-body">
+          <div class="lines">
+            <div class="line"><span class="emo">🍽️</span><span class="ltxt">Move the chicken to a plate.</span></div>
+            <div class="line"><span class="emo">🔪</span><span class="ltxt">Cut into the thickest part: <b>white all through, no pink, clear juice = done</b>.</span></div>
+            <div class="line"><span class="emo">♨️</span><span class="ltxt">Still pink? Back in the pan for 1 minute at a time, check again.</span></div>
+            <div class="line"><span class="emo">⏱️</span><span class="ltxt">Rest 2 minutes — keeps the juices inside.</span></div>
+            <div class="line"><span class="emo">🔪</span><span class="ltxt">Cut into 1 cm strips.</span></div>
+          </div>
+          <span class="t-slot" data-sec="120" data-label="Rest chicken"></span>
+        </div></li>
+        <li><div class="step-body">
+          <div class="lines">
+            <div class="line"><span class="emo">🪵</span><span class="ltxt">Lay the roll on a cutting board, one hand flat on top.</span></div>
+            <div class="line"><span class="emo">🔪</span><span class="ltxt">Serrated bread knife <b>parallel to the board</b>, saw gently through the middle.</span></div>
+            <div class="line"><span class="emo">🍞</span><span class="ltxt">Now you have a top half and a bottom half.</span></div>
+            <div class="line"><span class="emo">🍳</span><span class="ltxt">Cut sides down in the same pan (no extra oil), low heat 1–2 min — light golden &amp; dry.</span></div>
+            <div class="line"><span class="emo">👆</span><span class="ltxt">Press lightly with a spatula.</span></div>
+          </div>
+          <span class="note">No pan space? Air fryer or oven at 160°C for 3 minutes works too.</span>
+          <span class="t-slot" data-sec="90" data-label="Toast bread"></span>
+        </div></li>
+        <li><div class="step-body">
+          <div class="lines">
+            <div class="line"><span class="emo">🥣</span><span class="ltxt">Small bowl: 1 tbsp mayonnaise + a pinch of black pepper.</span></div>
+            <div class="line"><span class="emo">🥄</span><span class="ltxt">Stir it together.</span></div>
+          </div>
+        </div></li>
+        <li><div class="step-body">
+          <div class="lines">
+            <div class="line"><span class="emo">🍞</span><span class="ltxt">Bottom half on a plate, cut side up.</span></div>
+            <div class="line"><span class="emo">🥄</span><span class="ltxt">Spread half the sauce with the back of a spoon.</span></div>
+            <div class="line"><span class="emo">🥬</span><span class="ltxt">2–3 lettuce leaves — pat dry, tear to fit.</span></div>
+            <div class="line"><span class="emo">🍗</span><span class="ltxt">Chicken strips.</span></div>
+            <div class="line"><span class="emo">🧀</span><span class="ltxt">2 cheese slices right on the hot chicken so they melt.</span></div>
+            <div class="line"><span class="emo">🍅</span><span class="ltxt">Tomato slices.</span></div>
+            <div class="line"><span class="emo">🥒</span><span class="ltxt">Cucumber slices.</span></div>
+            <div class="line"><span class="emo">🧅</span><span class="ltxt">Onion rings.</span></div>
+            <div class="line"><span class="emo">🥄</span><span class="ltxt">Spread the rest of the sauce on the top half, close it.</span></div>
+          </div>
+          <span class="note">Keep wet vegetables away from the bread so it stays crisp.</span>
+        </div></li>
+        <li><div class="step-body">
+          <div class="lines">
+            <div class="line"><span class="emo">✋</span><span class="ltxt">Press the sandwich with your palm for 30 seconds.</span></div>
+            <div class="line"><span class="emo">🍳</span><span class="ltxt">For a panini crust: back in the pan, low heat, press with a spatula 1 min each side.</span></div>
+            <div class="line"><span class="emo">🔪</span><span class="ltxt">On a board, cut diagonally corner to corner → 2 triangles.</span></div>
+          </div>
+          <span class="t-slot" data-sec="60" data-label="Pan-press (1 side)"></span>
+        </div></li>
+      </ol>
+    </div>
+
+    <div class="tips">
+      <h3>Where it can go wrong</h3>
+      <ul>
+        <li>Chicken is the one thing you can't rush: white all the way through, no pink, clear juices. If unsure, give it 1 more minute.</li>
+        <li>Cheese goes on the hot chicken — it won't melt on cool lettuce.</li>
+        <li>Ciabatta is chewy by design; toast the cut sides until lightly crisp so it doesn't feel tough.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== View ②: Herb & Black Pepper Chicken Ciabatta ===== -->
+  <section class="view" id="v2">
+    <h2>Herb &amp; Black Pepper Chicken Ciabatta with Sweet Onions</h2>
+    <p class="sub">The chicken is already seasoned with herbs and pepper — the only extra job is cooking the onion until sweet.</p>
+
+    <figure class="hero"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Rrzdbf9uvoT0qYxYlavcFPY9nAh" alt="Herb and black pepper chicken ciabatta sandwich"></figure>
+
+    <div class="badges">
+      <span class="badge">Total <b>~20 min</b></span>
+      <span class="badge">Difficulty <b>★★☆☆☆</b></span>
+      <span class="badge">Calories <b>~600–700 kcal</b></span>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h3>Ingredients</h3><span>tap a row to check it off</span></div>
+      <div class="heat-key">
+        <span class="hk"><i class="hk-sw hk-hot"></i>Needs heat 🔥</span>
+        <span class="hk-note">plain rows = no heat</span>
+      </div>
+      <ul class="ing">
+        <li class="heat"><span class="box"></span><span class="name"><span class="iemo">🍞</span>Tricolor quinoa &amp; walnut ciabatta<small>cut in half horizontally</small></span><span class="qty">1 roll · 80 g</span></li>
+        <li class="heat"><span class="box"></span><span class="name"><span class="iemo">🍗</span>Xiang Chef herb &amp; black pepper chicken thigh steak<small>use half if you have a small appetite</small></span><span class="qty">1 pc · 200 g</span></li>
+        <li class="heat"><span class="box"></span><span class="name"><span class="iemo">🧀</span>Cheese slices</span><span class="qty">1–2 slices</span></li>
+        <li class="heat"><span class="box"></span><span class="name"><span class="iemo">🧅</span>White onion<small>thinly sliced, to cook</small></span><span class="qty">1/4 onion · ~80 g</span></li>
+        <li><span class="box"></span><span class="name"><span class="iemo">🥬</span>Organic lettuce</span><span class="qty">2–3 leaves</span></li>
+        <li><span class="box"></span><span class="name"><span class="iemo">🍅</span>Provence tomato<small>seeds removed, sliced</small></span><span class="qty">2 slices</span></li>
+        <li><span class="box"></span><span class="name"><span class="iemo">🥒</span>Cucumber<small>very thin slices</small></span><span class="qty">4–5 slices</span></li>
+        <li><span class="box"></span><span class="name"><span class="iemo">🫙</span>Heinz mayonnaise</span><span class="qty">1 tbsp</span></li>
+        <li><span class="box"></span><span class="name"><span class="iemo">🧂</span>Black pepper</span><span class="qty">a pinch</span></li>
+        <li><span class="box"></span><span class="name"><span class="iemo">🫗</span>Cooking oil</span><span class="qty">a few drops</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h3>Steps</h3><span>tap the ⏱ button on the side</span></div>
+      <ol class="steps">
+        <li><div class="step-body">
+          <div class="lines">
+            <div class="line"><span class="emo">🧊</span><span class="ltxt">Take the steak out of the fridge 10 min early.</span></div>
+            <div class="line"><span class="emo">🧻</span><span class="ltxt">Pat both sides dry with kitchen paper.</span></div>
+            <div class="line"><span class="emo">🌿</span><span class="ltxt">Don't wash off the herb bits — they're the seasoning.</span></div>
+            <div class="line"><span class="emo">🔪</span><span class="ltxt">Thicker than ~2 cm? Split into 2 thin cutlets (see ① step 2).</span></div>
+          </div>
+          <span class="t-slot" data-sec="600" data-label="Chicken resting on counter"></span>
+        </div></li>
+        <li><div class="step-body">
+          <div class="lines">
+            <div class="line"><span class="emo">🍳</span><span class="ltxt">Non-stick pan, medium heat, a few drops of oil.</span></div>
+            <div class="line"><span class="emo">🍗</span><span class="ltxt">Lay the chicken in, leave 4–5 min until golden.</span></div>
+            <div class="line"><span class="emo">🌿</span><span class="ltxt">Herbs darkening? Turn the heat down to medium-low.</span></div>
+          </div>
+          <span class="t-slot" data-sec="270" data-label="Sear side 1"></span>
+        </div></li>
+        <li><div class="step-body">
+          <div class="lines">
+            <div class="line"><span class="emo">🔄</span><span class="ltxt">Turn it over once with a spatula.</span></div>
+            <div class="line"><span class="emo">⏱️</span><span class="ltxt">Cook another 4–5 minutes.</span></div>
+          </div>
+          <span class="t-slot" data-sec="270" data-label="Sear side 2"></span>
+        </div></li>
+        <li><div class="step-body">
+          <div class="lines">
+            <div class="line"><span class="emo">🔪</span><span class="ltxt">Cut the thickest part: white all through, no pink, clear juices.</span></div>
+            <div class="line"><span class="emo">♨️</span><span class="ltxt">Still pink? 1 more minute, check again.</span></div>
+            <div class="line"><span class="emo">🍽️</span><span class="ltxt">Rest on a plate for 2 minutes.</span></div>
+            <div class="line"><span class="emo">🔪</span><span class="ltxt">Slice into 1 cm strips.</span></div>
+          </div>
+          <span class="t-slot" data-sec="120" data-label="Rest chicken"></span>
+        </div></li>
+        <li><div class="step-body">
+          <div class="lines">
+            <div class="line"><span class="emo">🍳</span><span class="ltxt">Same pan — don't wash it, the leftover flavor is a bonus.</span></div>
+            <div class="line"><span class="emo">🔥</span><span class="ltxt">Turn the heat to low, add the sliced onion.</span></div>
+            <div class="line"><span class="emo">🥄</span><span class="ltxt">Stir every 30 seconds for 3–5 min: soft, see-through, pale golden.</span></div>
+            <div class="line"><span class="emo">💧</span><span class="ltxt">Pan looks dry? Add 1 tbsp water.</span></div>
+            <div class="line"><span class="emo">🧅</span><span class="ltxt">This is the best part of the sandwich.</span></div>
+          </div>
+          <span class="t-slot" data-sec="180" data-label="Cook onion"></span>
+        </div></li>
+        <li><div class="step-body">
+          <div class="lines">
+            <div class="line"><span class="emo">🪵</span><span class="ltxt">Roll on a board, one hand on top.</span></div>
+            <div class="line"><span class="emo">🔪</span><span class="ltxt">Serrated knife parallel to the board, saw through the middle.</span></div>
+            <div class="line"><span class="emo">🍳</span><span class="ltxt">Toast cut sides face down in the pan, low heat 1–2 min.</span></div>
+          </div>
+          <span class="note">Or oven / air fryer at 160°C.</span>
+          <span class="t-slot" data-sec="90" data-label="Toast bread"></span>
+        </div></li>
+        <li><div class="step-body">
+          <div class="lines">
+            <div class="line"><span class="emo">🍞</span><span class="ltxt">Bottom half → 1 tbsp mayo.</span></div>
+            <div class="line"><span class="emo">🥬</span><span class="ltxt">Lettuce.</span></div>
+            <div class="line"><span class="emo">🍗</span><span class="ltxt">Chicken strips.</span></div>
+            <div class="line"><span class="emo">🧅</span><span class="ltxt">A pile of hot onions.</span></div>
+            <div class="line"><span class="emo">🧀</span><span class="ltxt">Cheese slice(s) laid on the hot onions so they melt.</span></div>
+            <div class="line"><span class="emo">🍅</span><span class="ltxt">Tomato.</span></div>
+            <div class="line"><span class="emo">🥒</span><span class="ltxt">Cucumber.</span></div>
+            <div class="line"><span class="emo">🍞</span><span class="ltxt">Top half.</span></div>
+          </div>
+        </div></li>
+        <li><div class="step-body">
+          <div class="lines">
+            <div class="line"><span class="emo">✋</span><span class="ltxt">Press with your palm for 30 seconds.</span></div>
+            <div class="line"><span class="emo">🔪</span><span class="ltxt">Cut diagonally from corner to corner.</span></div>
+          </div>
+        </div></li>
+      </ol>
+    </div>
+
+    <div class="tips">
+      <h3>Good to know</h3>
+      <ul>
+        <li>The chicken is already salted and seasoned — don't add extra salt.</li>
+        <li>Cook the onion until soft and golden; raw white onion is harsh.</li>
+        <li>Use 2 cheese slices if you want it richer.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== View ③: Croissant, Ham & Scrambled Egg ===== -->
+  <section class="view" id="v3">
+    <h2>Butter Croissant with Ham, Cheese &amp; Soft Scrambled Egg</h2>
+    <p class="sub">Flaky croissant, creamy eggs — a 15-minute breakfast.</p>
+
+    <figure class="hero"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VKvPbskDNoDa4DxQ3O1cOexFnDc" alt="Butter croissant sandwich with ham, cheese and soft scrambled egg"></figure>
+
+    <div class="badges">
+      <span class="badge">Total <b>~15 min</b></span>
+      <span class="badge">Difficulty <b>★★☆☆☆</b></span>
+      <span class="badge">Calories <b>~480–560 kcal</b></span>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h3>Ingredients</h3><span>tap a row to check it off</span></div>
+      <div class="heat-key">
+        <span class="hk"><i class="hk-sw hk-hot"></i>Needs heat 🔥</span>
+        <span class="hk-note">plain rows = no heat</span>
+      </div>
+      <ul class="ing">
+        <li class="heat"><span class="box"></span><span class="name"><span class="iemo">🥐</span>French AOP butter croissant<small>cut in half horizontally</small></span><span class="qty">1 · 50 g</span></li>
+        <li class="heat"><span class="box"></span><span class="name"><span class="iemo">🥚</span>Fresh eggs</span><span class="qty">2</span></li>
+        <li><span class="box"></span><span class="name"><span class="iemo">🥓</span>Hormel ham slices</span><span class="qty">2–3 slices</span></li>
+        <li class="heat"><span class="box"></span><span class="name"><span class="iemo">🧀</span>Cheese slice</span><span class="qty">1</span></li>
+        <li><span class="box"></span><span class="name"><span class="iemo">🥬</span>Organic lettuce</span><span class="qty">2 leaves</span></li>
+        <li><span class="box"></span><span class="name"><span class="iemo">🍅</span>Provence tomato<small>sliced &amp; patted dry</small></span><span class="qty">2 slices</span></li>
+        <li><span class="box"></span><span class="name"><span class="iemo">🫙</span>Heinz mayonnaise</span><span class="qty">1 tsp</span></li>
+        <li><span class="box"></span><span class="name"><span class="iemo">🧂</span>Salt + black pepper</span><span class="qty">a pinch each</span></li>
+        <li><span class="box"></span><span class="name"><span class="iemo">🫗</span>Cooking oil<small>for the eggs</small></span><span class="qty">a few drops</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h3>Steps</h3><span>tap the ⏱ button on the side</span></div>
+      <ol class="steps">
+        <li><div class="step-body">
+          <div class="lines">
+            <div class="line"><span class="emo">🪵</span><span class="ltxt">Croissant on a cutting board, one hand flat on top.</span></div>
+            <div class="line"><span class="emo">🔪</span><span class="ltxt">Serrated knife parallel to the board, saw through the middle.</span></div>
+            <div class="line"><span class="emo">🍳</span><span class="ltxt">Oven / air fryer 160°C 2–3 min — or cut sides down in a dry pan, low heat 1–2 min.</span></div>
+            <div class="line"><span class="emo">🚫</span><span class="ltxt">Skip the microwave — it makes the croissant soft and chewy.</span></div>
+          </div>
+          <span class="t-slot" data-sec="120" data-label="Warm croissant"></span>
+        </div></li>
+        <li><div class="step-body">
+          <div class="lines">
+            <div class="line"><span class="emo">🥚</span><span class="ltxt">Crack 2 eggs: tap on the counter, pull open over a bowl with both thumbs.</span></div>
+            <div class="line"><span class="emo">🐣</span><span class="ltxt">Fish out any shell bits.</span></div>
+            <div class="line"><span class="emo">🧂</span><span class="ltxt">Add a pinch of salt.</span></div>
+            <div class="line"><span class="emo">🥄</span><span class="ltxt">Beat with a fork for ~30 seconds until fully mixed.</span></div>
+          </div>
+        </div></li>
+        <li><div class="step-body">
+          <div class="lines">
+            <div class="line"><span class="emo">🍳</span><span class="ltxt">Non-stick pan, low heat, a few drops of oil; pour in the eggs.</span></div>
+            <div class="line"><span class="emo">⏲️</span><span class="ltxt">Wait ~10 seconds until the edges start to set.</span></div>
+            <div class="line"><span class="emo">🥄</span><span class="ltxt">Push the set egg from the edge toward the center.</span></div>
+            <div class="line"><span class="emo">🍳</span><span class="ltxt">Tilt the pan so raw egg runs into the gap. Repeat gently 1–2 min.</span></div>
+            <div class="line"><span class="emo">♨️</span><span class="ltxt">Soft &amp; glossy = turn off the heat right away (they keep cooking).</span></div>
+            <div class="line"><span class="emo">🧂</span><span class="ltxt">Sprinkle with black pepper.</span></div>
+          </div>
+          <span class="t-slot" data-sec="60" data-label="Scramble eggs"></span>
+        </div></li>
+        <li><div class="step-body">
+          <div class="lines">
+            <div class="line"><span class="emo">🥐</span><span class="ltxt">Bottom croissant half → 1 tsp mayo.</span></div>
+            <div class="line"><span class="emo">🥓</span><span class="ltxt">2–3 ham slices, each folded in half for height.</span></div>
+            <div class="line"><span class="emo">🧀</span><span class="ltxt">Cheese slice.</span></div>
+            <div class="line"><span class="emo">🍳</span><span class="ltxt">Hot scrambled eggs right on the cheese so it melts.</span></div>
+            <div class="line"><span class="emo">🥬</span><span class="ltxt">Lettuce.</span></div>
+            <div class="line"><span class="emo">🍅</span><span class="ltxt">Tomato slices, patted dry.</span></div>
+          </div>
+        </div></li>
+        <li><div class="step-body">
+          <div class="lines">
+            <div class="line"><span class="emo">🥐</span><span class="ltxt">Put the top half on.</span></div>
+            <div class="line"><span class="emo">✋</span><span class="ltxt">Press gently.</span></div>
+            <div class="line"><span class="emo">😋</span><span class="ltxt">Eat right away while the croissant is crisp.</span></div>
+          </div>
+        </div></li>
+      </ol>
+    </div>
+
+    <div class="tips">
+      <h3>Good to know</h3>
+      <ul>
+        <li>Croissant is flaky pastry — keep watery fillings to a minimum and dry the lettuce and tomato.</li>
+        <li>Pull the eggs off the heat while they still look glossy; soft and slightly loose is right.</li>
+        <li>Warm the ham in the pan for 30 seconds before stacking for extra flavor.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== View ④: Egg Salad Ciabatta ===== -->
+  <section class="view" id="v4">
+    <h2>Classic Egg Salad Ciabatta</h2>
+    <p class="sub">Mayo + egg + crunchy cucumber — served cool, a nice change of pace.</p>
+
+    <figure class="hero"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VjG8bAHC3o73xLxAq3RcwVnYnBh" alt="Classic egg salad ciabatta sandwich"></figure>
+
+    <div class="badges">
+      <span class="badge">Total <b>~25 min</b></span>
+      <span class="badge">Difficulty <b>★☆☆☆☆</b></span>
+      <span class="badge">Calories <b>~520–620 kcal</b></span>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h3>Ingredients</h3><span>tap a row to check it off</span></div>
+      <div class="heat-key">
+        <span class="hk"><i class="hk-sw hk-hot"></i>Needs heat 🔥</span>
+        <span class="hk-note">plain rows = no heat</span>
+      </div>
+      <ul class="ing">
+        <li class="heat"><span class="box"></span><span class="name"><span class="iemo">🍞</span>Tricolor quinoa &amp; walnut ciabatta<small>cut in half horizontally</small></span><span class="qty">1 roll · 80 g</span></li>
+        <li class="heat"><span class="box"></span><span class="name"><span class="iemo">🥚</span>Fresh eggs</span><span class="qty">3</span></li>
+        <li><span class="box"></span><span class="name"><span class="iemo">🫙</span>Heinz mayonnaise</span><span class="qty">2 tbsp</span></li>
+        <li><span class="box"></span><span class="name"><span class="iemo">🥒</span>Cucumber<small>finely diced, squeezed dry</small></span><span class="qty">1/4 · ~50 g</span></li>
+        <li><span class="box"></span><span class="name"><span class="iemo">🧅</span>White onion<small>finely chopped, soaked in water</small></span><span class="qty">a small piece · ~15 g</span></li>
+        <li><span class="box"></span><span class="name"><span class="iemo">🥬</span>Organic lettuce</span><span class="qty">2 leaves</span></li>
+        <li><span class="box"></span><span class="name"><span class="iemo">🍅</span>Provence tomato (optional)</span><span class="qty">2 slices</span></li>
+        <li><span class="box"></span><span class="name"><span class="iemo">🧂</span>Salt + black pepper</span><span class="qty">a pinch each</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h3>Steps</h3><span>tap the ⏱ button on the side</span></div>
+      <ol class="steps">
+        <li><div class="step-body">
+          <div class="lines">
+            <div class="line"><span class="emo">🥚</span><span class="ltxt">3 eggs in a small pot, single layer.</span></div>
+            <div class="line"><span class="emo">💧</span><span class="ltxt">Add cold water to cover them by ~2 cm.</span></div>
+            <div class="line"><span class="emo">🔥</span><span class="ltxt">Turn the heat to high.</span></div>
+            <div class="line"><span class="emo">🫧</span><span class="ltxt">When it boils hard, turn down to medium-low and start the timer.</span></div>
+            <div class="line"><span class="emo">⏱️</span><span class="ltxt">8 min — 10 min for a firmer yolk.</span></div>
+          </div>
+          <span class="t-slot" data-sec="480" data-label="Boil eggs"></span>
+        </div></li>
+        <li><div class="step-body">
+          <div class="lines">
+            <div class="line"><span class="emo">🚰</span><span class="ltxt">Carefully pour off the hot water.</span></div>
+            <div class="line"><span class="emo">🚿</span><span class="ltxt">Run cold tap water over the eggs ~1 min (or a bowl of cold water).</span></div>
+            <div class="line"><span class="emo">🛑</span><span class="ltxt">Stops the cooking &amp; makes them easier to peel.</span></div>
+          </div>
+          <span class="t-slot" data-sec="60" data-label="Cool eggs"></span>
+        </div></li>
+        <li><div class="step-body">
+          <div class="lines">
+            <div class="line"><span class="emo">🥚</span><span class="ltxt">Tap each egg all over on the counter to crack the shell.</span></div>
+            <div class="line"><span class="emo">✋</span><span class="ltxt">Roll it gently under your palm.</span></div>
+            <div class="line"><span class="emo">🚿</span><span class="ltxt">Peel under running water — water gets between shell and egg white.</span></div>
+            <div class="line"><span class="emo">🔪</span><span class="ltxt">Chop into small pieces; keep some texture, don't mash.</span></div>
+          </div>
+        </div></li>
+        <li><div class="step-body">
+          <div class="lines">
+            <div class="line"><span class="emo">🧅</span><span class="ltxt">Chop the onion piece very fine, soak in cold water 5 min → drain &amp; pat dry.</span></div>
+            <div class="line"><span class="emo">🥒</span><span class="ltxt">While it soaks: dice 1/4 cucumber.</span></div>
+            <div class="line"><span class="emo">🧻</span><span class="ltxt">Press the cucumber dry — wet cucumber = watery filling.</span></div>
+          </div>
+          <span class="t-slot" data-sec="300" data-label="Soak onion"></span>
+        </div></li>
+        <li><div class="step-body">
+          <div class="lines">
+            <div class="line"><span class="emo">🥣</span><span class="ltxt">Bowl: chopped eggs + 2 tbsp mayo + cucumber + onion.</span></div>
+            <div class="line"><span class="emo">🧂</span><span class="ltxt">A pinch of salt + a pinch of black pepper.</span></div>
+            <div class="line"><span class="emo">🥄</span><span class="ltxt">Stir until everything is coated.</span></div>
+          </div>
+        </div></li>
+        <li><div class="step-body">
+          <div class="lines">
+            <div class="line"><span class="emo">❄️</span><span class="ltxt">Fridge for 15–20 minutes.</span></div>
+            <div class="line"><span class="emo">✨</span><span class="ltxt">Firms up &amp; tastes fresher.</span></div>
+          </div>
+          <span class="t-slot" data-sec="900" data-label="Chill filling"></span>
+        </div></li>
+        <li><div class="step-body">
+          <div class="lines">
+            <div class="line"><span class="emo">🪵</span><span class="ltxt">Hold the roll on a board, one hand on top.</span></div>
+            <div class="line"><span class="emo">🔪</span><span class="ltxt">Serrated knife parallel to the board, saw through the middle.</span></div>
+            <div class="line"><span class="emo">🍳</span><span class="ltxt">Cut sides down in a dry pan, low heat 1–2 min.</span></div>
+          </div>
+          <span class="t-slot" data-sec="90" data-label="Toast bread"></span>
+        </div></li>
+        <li><div class="step-body">
+          <div class="lines">
+            <div class="line"><span class="emo">🍞</span><span class="ltxt">Bottom half → a thick layer of egg salad.</span></div>
+            <div class="line"><span class="emo">🥬</span><span class="ltxt">Lettuce.</span></div>
+            <div class="line"><span class="emo">🍅</span><span class="ltxt">Tomato slices (optional, pat dry).</span></div>
+            <div class="line"><span class="emo">🍞</span><span class="ltxt">Top half → press gently → cut diagonally.</span></div>
+          </div>
+        </div></li>
+      </ol>
+    </div>
+
+    <div class="tips">
+      <h3>Good to know</h3>
+      <ul>
+        <li>3 eggs makes enough for one ciabatta. Leftover egg salad keeps in the fridge for up to 24 hours.</li>
+        <li>Start with 1.5 tbsp mayo and add more only if it looks dry.</li>
+        <li>Soaking the onion takes away the harsh bite.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== View ⑤: 5-Minute Cold-Cut ===== -->
+  <section class="view" id="v5">
+    <h2>5-Minute Cold-Cut Ham &amp; Cheese Ciabatta</h2>
+    <p class="sub">No stove, no pan — slice, stack, eat.</p>
+
+    <figure class="hero"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CHRVbWWUDo5WUoxlNgLcdTE4nPg" alt="Cold-cut ham and cheese ciabatta sandwich"></figure>
+
+    <div class="badges">
+      <span class="badge">Total <b>~5 min</b></span>
+      <span class="badge">Difficulty <b>★☆☆☆☆</b></span>
+      <span class="badge">Calories <b>~450–550 kcal</b></span>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h3>Ingredients</h3><span>tap a row to check it off</span></div>
+      <div class="heat-key">
+        <span class="hk-note">❄️ No cooking needed — every row is ready to use.</span>
+        <span class="hk"><i class="hk-sw hk-opt"></i>Optional toast / melt ♨️</span>
+      </div>
+      <ul class="ing">
+        <li class="heat-opt"><span class="box"></span><span class="name"><span class="iemo">🍞</span>Tricolor quinoa &amp; walnut ciabatta<small>cut like a book, hinge intact</small></span><span class="qty">1 roll · 80 g</span></li>
+        <li><span class="box"></span><span class="name"><span class="iemo">🥓</span>Hormel ham slices</span><span class="qty">3–4 slices</span></li>
+        <li class="heat-opt"><span class="box"></span><span class="name"><span class="iemo">🧀</span>Cheese slices</span><span class="qty">1–2 slices</span></li>
+        <li><span class="box"></span><span class="name"><span class="iemo">🥬</span>Organic lettuce</span><span class="qty">2–3 leaves</span></li>
+        <li><span class="box"></span><span class="name"><span class="iemo">🍅</span>Provence tomato<small>thin slices, seeds removed</small></span><span class="qty">2 slices</span></li>
+        <li><span class="box"></span><span class="name"><span class="iemo">🥒</span>Cucumber<small>shaved thin</small></span><span class="qty">4–5 slices</span></li>
+        <li><span class="box"></span><span class="name"><span class="iemo">🧅</span>White onion<small>1 ring, sliced thin, soaked in cold water 5 min</small></span><span class="qty">1 ring</span></li>
+        <li><span class="box"></span><span class="name"><span class="iemo">🫙</span>Heinz mayonnaise</span><span class="qty">1.5 tbsp</span></li>
+        <li><span class="box"></span><span class="name"><span class="iemo">🧂</span>Black pepper</span><span class="qty">a pinch</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h3>Steps</h3><span>tap the ⏱ button on the side</span></div>
+      <ol class="steps">
+        <li><div class="step-body">
+          <div class="lines">
+            <div class="line"><span class="emo">🪵</span><span class="ltxt">Ciabatta on a cutting board.</span></div>
+            <div class="line"><span class="emo">🔪</span><span class="ltxt">Saw horizontally into the middle from one long side.</span></div>
+            <div class="line"><span class="emo">🛑</span><span class="ltxt">Stop ~1 cm before the far edge — leave it connected.</span></div>
+            <div class="line"><span class="emo">📖</span><span class="ltxt">The roll opens like a book and stays in one piece.</span></div>
+          </div>
+        </div></li>
+        <li><div class="step-body">
+          <div class="lines">
+            <div class="line"><span class="emo">🥬</span><span class="ltxt">Wash the lettuce, shake off water, pat dry.</span></div>
+            <div class="line"><span class="emo">🍅</span><span class="ltxt">Thin tomato slices; cut out the watery seed part with the knife tip; pat dry.</span></div>
+            <div class="line"><span class="emo">🥒</span><span class="ltxt">Lay cucumber flat, hold one end, slice as thin as you can (peeler works too).</span></div>
+            <div class="line"><span class="emo">🧅</span><span class="ltxt">1 onion ring → thin strips, soak in cold water 5 min, drain &amp; pat dry.</span></div>
+          </div>
+        </div></li>
+        <li><div class="step-body">
+          <div class="lines">
+            <div class="line"><span class="emo">🥄</span><span class="ltxt">Spread mayo on both inner sides of the bread.</span></div>
+            <div class="line"><span class="emo">🧂</span><span class="ltxt">Sprinkle a little black pepper.</span></div>
+          </div>
+        </div></li>
+        <li><div class="step-body">
+          <div class="lines">
+            <div class="line"><span class="emo">🥬</span><span class="ltxt">Bottom half: lettuce.</span></div>
+            <div class="line"><span class="emo">🧀</span><span class="ltxt">Cheese slice(s).</span></div>
+            <div class="line"><span class="emo">🥓</span><span class="ltxt">Ham slices, folded loosely in half for thickness.</span></div>
+            <div class="line"><span class="emo">🍅</span><span class="ltxt">Tomato.</span></div>
+            <div class="line"><span class="emo">🥒</span><span class="ltxt">Cucumber.</span></div>
+            <div class="line"><span class="emo">🧅</span><span class="ltxt">Onion.</span></div>
+            <div class="line"><span class="emo">📖</span><span class="ltxt">Close the book.</span></div>
+          </div>
+        </div></li>
+        <li><div class="step-body">
+          <div class="lines">
+            <div class="line"><span class="emo">✋</span><span class="ltxt">Press for 30 seconds — ready!</span></div>
+            <div class="line"><span class="emo">🔥</span><span class="ltxt">Want it melty? Oven / air fryer 160°C 2–3 min.</span></div>
+            <div class="line"><span class="emo">🍳</span><span class="ltxt">Or pan with a press, 1 min per side.</span></div>
+          </div>
+          <span class="t-slot" data-sec="150" data-label="Optional warm-up"></span>
+        </div></li>
+      </ol>
+    </div>
+
+    <div class="tips">
+      <h3>Good to know</h3>
+      <ul>
+        <li>Remove the tomato seeds and dry the slices, or the bread turns soggy.</li>
+        <li>A thin film of mayo on both cut sides helps block moisture.</li>
+        <li>Out of ciabatta? Split the croissant in half and use that, or use any bread you have.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== View ⑥: Double-Decker Club ===== -->
+  <section class="view" id="v6">
+    <h2>Double-Decker "Club" Sandwich</h2>
+    <p class="sub">Chicken + ham + fried egg + cheese. The biggest one — it cuts like a deli window display.</p>
+
+    <figure class="hero"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CxwcbTYOvoEz9LxZ0yscpRoLnre" alt="Double-decker club sandwich, cut in half"></figure>
+
+    <div class="badges">
+      <span class="badge">Total <b>~25 min</b></span>
+      <span class="badge">Difficulty <b>★★★☆☆</b></span>
+      <span class="badge">Calories <b>~700–800 kcal</b></span>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h3>Ingredients</h3><span>tap a row to check it off</span></div>
+      <div class="heat-key">
+        <span class="hk"><i class="hk-sw hk-hot"></i>Needs heat 🔥</span>
+        <span class="hk-note">plain rows = no heat</span>
+      </div>
+      <ul class="ing">
+        <li class="heat"><span class="box"></span><span class="name"><span class="iemo">🍞</span>Tricolor quinoa &amp; walnut ciabatta<small>cut into 3 layers: bottom, middle, top (or a croissant)</small></span><span class="qty">1 roll · 80 g</span></li>
+        <li class="heat"><span class="box"></span><span class="name"><span class="iemo">🍗</span>Sunner chilled chicken thigh steak<small>use half; the other half is for ①</small></span><span class="qty">half · ~110 g</span></li>
+        <li class="heat"><span class="box"></span><span class="name"><span class="iemo">🥚</span>Fresh egg<small>fried</small></span><span class="qty">1</span></li>
+        <li><span class="box"></span><span class="name"><span class="iemo">🥓</span>Hormel ham slices</span><span class="qty">2 slices</span></li>
+        <li><span class="box"></span><span class="name"><span class="iemo">🧀</span>Cheese slice</span><span class="qty">1</span></li>
+        <li><span class="box"></span><span class="name"><span class="iemo">🥬</span>Organic lettuce</span><span class="qty">2–3 leaves</span></li>
+        <li><span class="box"></span><span class="name"><span class="iemo">🍅</span>Provence tomato<small>sliced, seeds removed</small></span><span class="qty">2 slices</span></li>
+        <li><span class="box"></span><span class="name"><span class="iemo">🫙</span>Heinz mayonnaise</span><span class="qty">2 tbsp</span></li>
+        <li><span class="box"></span><span class="name"><span class="iemo">🧂</span>Salt + black pepper + oil</span><span class="qty">a little of each</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h3>Steps</h3><span>tap the ⏱ button on the side</span></div>
+      <ol class="steps">
+        <li><div class="step-body">
+          <div class="lines">
+            <div class="line"><span class="emo">🍗</span><span class="ltxt">Half a chicken thigh steak (~110 g; the rest keeps 2 days in the fridge).</span></div>
+            <div class="line"><span class="emo">🧻</span><span class="ltxt">Pat dry with kitchen paper.</span></div>
+            <div class="line"><span class="emo">🔪</span><span class="ltxt">Thick? Split horizontally into 2 thin cutlets.</span></div>
+          </div>
+        </div></li>
+        <li><div class="step-body">
+          <div class="lines">
+            <div class="line"><span class="emo">🍳</span><span class="ltxt">Non-stick pan, medium-low heat, a few drops of oil.</span></div>
+            <div class="line"><span class="emo">🍗</span><span class="ltxt">Lay the chicken in, leave 3–4 min until golden.</span></div>
+          </div>
+          <span class="t-slot" data-sec="210" data-label="Sear side 1"></span>
+        </div></li>
+        <li><div class="step-body">
+          <div class="lines">
+            <div class="line"><span class="emo">🔄</span><span class="ltxt">Flip with a spatula.</span></div>
+            <div class="line"><span class="emo">⏱️</span><span class="ltxt">Cook another 3–4 minutes.</span></div>
+          </div>
+          <span class="t-slot" data-sec="210" data-label="Sear side 2"></span>
+        </div></li>
+        <li><div class="step-body">
+          <div class="lines">
+            <div class="line"><span class="emo">🔪</span><span class="ltxt">Thickest part: white all through, no pink.</span></div>
+            <div class="line"><span class="emo">🍽️</span><span class="ltxt">Rest 2 minutes.</span></div>
+            <div class="line"><span class="emo">🔪</span><span class="ltxt">Cut into strips.</span></div>
+          </div>
+          <span class="t-slot" data-sec="120" data-label="Rest chicken"></span>
+        </div></li>
+        <li><div class="step-body">
+          <div class="lines">
+            <div class="line"><span class="emo">🍳</span><span class="ltxt">Same pan, medium-low heat, a few drops of oil.</span></div>
+            <div class="line"><span class="emo">🥚</span><span class="ltxt">Crack in 1 egg, cook 2–3 min.</span></div>
+            <div class="line"><span class="emo">👀</span><span class="ltxt">White fully set &amp; crisp edges, yolk still soft.</span></div>
+            <div class="line"><span class="emo">🧂</span><span class="ltxt">Salt + pepper, slide onto a plate.</span></div>
+            <div class="line"><span class="emo">🔄</span><span class="ltxt">Want a fully set yolk? Flip &amp; cook 1 min more.</span></div>
+          </div>
+          <span class="t-slot" data-sec="120" data-label="Fry egg"></span>
+        </div></li>
+        <li><div class="step-body">
+          <div class="lines">
+            <div class="line"><span class="emo">🪵</span><span class="ltxt">Roll flat on the board.</span></div>
+            <div class="line"><span class="emo">🔪</span><span class="ltxt">Saw horizontally about one-third of the way down.</span></div>
+            <div class="line"><span class="emo">🔪</span><span class="ltxt">Cut the thicker bottom piece in half → 3 layers: bottom, middle, top.</span></div>
+            <div class="line"><span class="emo">🍳</span><span class="ltxt">Toast the cut faces in a pan, low heat 1–2 min.</span></div>
+          </div>
+          <span class="t-slot" data-sec="90" data-label="Toast bread"></span>
+        </div></li>
+        <li><div class="step-body">
+          <div class="lines">
+            <div class="line"><span class="emo">🍞</span><span class="ltxt">Bottom slab, cut side up → spread mayo.</span></div>
+            <div class="line"><span class="emo">🥬</span><span class="ltxt">Lettuce.</span></div>
+            <div class="line"><span class="emo">🍅</span><span class="ltxt">Tomato.</span></div>
+            <div class="line"><span class="emo">🧀</span><span class="ltxt">Cheese.</span></div>
+            <div class="line"><span class="emo">🍗</span><span class="ltxt">Chicken strips.</span></div>
+          </div>
+        </div></li>
+        <li><div class="step-body">
+          <div class="lines">
+            <div class="line"><span class="emo">🍞</span><span class="ltxt">Middle slab: spread mayo on one side.</span></div>
+            <div class="line"><span class="emo">🥓</span><span class="ltxt">Folded ham slices.</span></div>
+            <div class="line"><span class="emo">🍳</span><span class="ltxt">Fried egg.</span></div>
+            <div class="line"><span class="emo">🥬</span><span class="ltxt">Lettuce.</span></div>
+            <div class="line"><span class="emo">🧱</span><span class="ltxt">Place the whole middle slab on top of the bottom stack.</span></div>
+          </div>
+        </div></li>
+        <li><div class="step-body">
+          <div class="lines">
+            <div class="line"><span class="emo">🍞</span><span class="ltxt">Top slab on, press down with your palm.</span></div>
+            <div class="line"><span class="emo">📍</span><span class="ltxt">Push 2 wooden toothpicks into opposite corners (or chopsticks as guides).</span></div>
+            <div class="line"><span class="emo">🔪</span><span class="ltxt">Saw diagonally corner to corner through all layers.</span></div>
+            <div class="line"><span class="emo">🎁</span><span class="ltxt">Or wrap tightly in plastic wrap, rest 3 min, then cut.</span></div>
+            <div class="line"><span class="emo">⚠️</span><span class="ltxt">Pull out the picks before eating!</span></div>
+          </div>
+        </div></li>
+      </ol>
+    </div>
+
+    <div class="tips">
+      <h3>Good to know</h3>
+      <ul>
+        <li>Keep every layer thin — total height under about 8 cm, or it collapses when cut.</li>
+        <li>Toothpicks mark "don't bite here"; take them out after cutting.</li>
+        <li>Plastic-wrap trick: wrap tight, rest 3 minutes, slice straight through, then unwrap.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== View ⑦: Build Your Own ===== -->
+  <section class="view" id="v7">
+    <h2>Build Your Own</h2>
+    <p class="sub">The recipes above are starting points. Tap what you feel like; your combo updates at the bottom.</p>
+
+    <div class="badges">
+      <span class="badge">Fixed <b>1 bread + 1–2 proteins</b></span>
+      <span class="badge">Tap as many as you like</span>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h3>Topping bar</h3><span>tap to select</span></div>
+      <div class="heat-key">
+        <span class="hk"><i class="hk-sw hk-hot"></i>Needs cooking 🔥</span>
+        <span class="hk"><i class="hk-sw hk-opt"></i>Optional toast / melt ♨️</span>
+        <span class="hk-note">plain = no heat</span>
+      </div>
+
+      <div class="grp">
+        <div class="grp-h"><h4>Bread</h4><em>3 servings in the pantry</em></div>
+        <div class="chips">
+          <button class="chip heat-opt" type="button" data-cat="Bread" data-item="Ciabatta">🍞 Ciabatta<small>chewy</small></button>
+          <button class="chip heat-opt" type="button" data-cat="Bread" data-item="Croissant">🥐 Croissant<small>flaky</small></button>
+        </div>
+      </div>
+
+      <div class="grp">
+        <div class="grp-h"><h4>Protein</h4><em>1–2 is plenty</em></div>
+        <div class="chips">
+          <button class="chip heat" type="button" data-cat="Protein" data-item="Pan-seared chicken">🍗 Pan-seared chicken<small>cook first</small></button>
+          <button class="chip heat" type="button" data-cat="Protein" data-item="Herb pepper chicken">🍗 Herb pepper chicken<small>cook first</small></button>
+          <button class="chip" type="button" data-cat="Protein" data-item="Ham slices">🥓 Ham slices<small>ready to eat</small></button>
+          <button class="chip heat" type="button" data-cat="Protein" data-item="Fried egg">🍳 Fried egg<small>soft yolk</small></button>
+          <button class="chip heat" type="button" data-cat="Protein" data-item="Boiled egg">🥚 Boiled egg<small>mash with mayo</small></button>
+        </div>
+      </div>
+
+      <div class="grp">
+        <div class="grp-h"><h4>Cheese</h4><em>up to 2 slices</em></div>
+        <div class="chips">
+          <button class="chip heat-opt" type="button" data-cat="Cheese" data-item="1 cheese slice">🧀 1 cheese slice<small>melts on hot meat</small></button>
+          <button class="chip heat-opt" type="button" data-cat="Cheese" data-item="2 cheese slices">🧀 2 cheese slices<small>extra rich</small></button>
+        </div>
+      </div>
+
+      <div class="grp">
+        <div class="grp-h"><h4>Vegetables</h4><em>all 4 in the pantry</em></div>
+        <div class="chips">
+          <button class="chip" type="button" data-cat="Vegetables" data-item="Lettuce">🥬 Lettuce<small>bottom layer</small></button>
+          <button class="chip" type="button" data-cat="Vegetables" data-item="Tomato">🍅 Tomato<small>deseed</small></button>
+          <button class="chip" type="button" data-cat="Vegetables" data-item="Cucumber">🥒 Cucumber<small>thin slices</small></button>
+          <button class="chip" type="button" data-cat="Vegetables" data-item="White onion">🧅 White onion<small>soak first</small></button>
+          <button class="chip heat" type="button" data-cat="Vegetables" data-item="Cooked soft onion">🧅 Cooked soft onion<small>sweet</small></button>
+        </div>
+      </div>
+
+      <div class="grp">
+        <div class="grp-h"><h4>Sauce</h4><em>1–2 is plenty</em></div>
+        <div class="chips">
+          <button class="chip" type="button" data-cat="Sauce" data-item="1 tbsp mayo">🫙 1 tbsp mayo<small>just right</small></button>
+          <button class="chip" type="button" data-cat="Sauce" data-item="2 tbsp mayo">🫙 2 tbsp mayo<small>rich</small></button>
+          <button class="chip" type="button" data-cat="Sauce" data-item="Mayo + black pepper">🫙 Mayo + black pepper<small>stir together</small></button>
+          <button class="chip" type="button" data-cat="Sauce" data-item="Cracked black pepper">🧂 Cracked black pepper<small>on top</small></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="build" id="build">
+      <h3>Your combo</h3>
+      <p class="empty" id="buildEmpty">Nothing picked yet — tap a few things above.</p>
+      <div id="buildOut" hidden></div>
+      <p class="order" id="buildOrder" hidden>Stacking order: bottom half + sauce → lettuce → cheese → meat / egg → tomato → cucumber → onion → top half + sauce. Press, then cut diagonally.</p>
+    </div>
+
+    <button class="reset" id="resetChips" type="button">Clear all toppings</button>
+    <p class="foot">Once you've picked, go back to any recipe ①–⑥ and assemble it the same way.</p>
+  </section>
+
+  <button class="reset" id="reset" type="button">Clear all checkmarks</button>
+  <p class="foot">Pantry list from my Jan 2 grocery order. Calorie numbers are rough estimates, for reference only.</p>
+</main>
+
+<button class="dev-fab" id="devFab" type="button" aria-label="Open developer tools" aria-expanded="false"><span class="fab-ico">🛠️</span>DEV</button>
+<div class="dev-panel" id="devPanel" hidden>
+  <div class="dev-h"><b>Developer tools</b><button class="dev-close" id="devClose" type="button" aria-label="Close developer tools">✕</button></div>
+  <p class="dev-sub">Vibe-coding switches only. The recipe page stays clean; picks here are saved on this device.</p>
+  <div class="dev-sec">
+    <div class="dev-t">Alarm sound — preview &amp; pick</div>
+    <div class="dev-sounds" id="devSounds"></div>
+  </div>
+  <div class="dev-sec">
+    <div class="dev-t">Font — tap to try</div>
+    <div class="dev-opts" id="devFonts"></div>
+  </div>
+  <div class="dev-sec">
+    <div class="dev-t">Text size — drag, 100% to 150%</div>
+    <div class="dev-row">
+      <span class="dev-aa" aria-hidden="true">A</span>
+      <input type="range" id="textSizeRange" class="dev-range" min="100" max="150" step="5" value="115" aria-label="Text size percent">
+      <span class="dev-aa dev-aa-big" aria-hidden="true">A</span>
+      <span class="dev-sizeval" id="textSizeVal">115% · 19.6px</span>
+    </div>
+  </div>
+  <div class="dev-sec">
+    <div class="dev-t">Countdown visual — for every timer</div>
+    <div class="dev-opts dev-opts-grid" id="devTvis"></div>
+  </div>
+  <div class="dev-sec">
+    <div class="dev-t">Liquid countdown color — tap to try</div>
+    <div class="dev-lqc" id="devLiquidColors"></div>
+  </div>
+  <div class="dev-sec">
+    <div class="dev-t">Screen awake (Screen Wake Lock)</div>
+    <div class="dev-row"><span class="dev-status" id="wakeStatus">Checking…</span><button class="dev-mini" id="wakeBtn" type="button">Keep awake</button></div>
+  </div>
+  <p class="dev-credit">Kitchen Bell: “ding 1.wav” by organicmanpl (CC0 1.0), Freesound #149270 — re-rung 5 times across 13 s. Meal photos generated for this page.</p>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  // ===== text size: turn every px font-size rule into calc(Npx * --ts) =====
+  // The timer gadget and the DEV panel keep their own fixed sizes so layout stays stable.
+  (function scaleStylesheetFontSizes(){
+    var skip = /\.timer-btn|\.tstate|\.mini(?![a-z])|\.dev-|\.lc-/;
+    function walk(rules){
+      for(var i = 0; i < rules.length; i++){
+        var r = rules[i];
+        if(r.style && r.style.fontSize){
+          var fs = r.style.fontSize;
+          if(/^\d+(\.\d+)?px$/.test(fs)){
+            var sel = r.selectorText || '';
+            if(!skip.test(sel)) r.style.fontSize = 'calc(' + fs + ' * var(--ts, 1))';
+          }
+        }
+        if(r.cssRules && r.cssRules.length) walk(r.cssRules);
+      }
+    }
+    for(var si = 0; si < document.styleSheets.length; si++){
+      try{ if(document.styleSheets[si].cssRules) walk(document.styleSheets[si].cssRules); }catch(e){}
+    }
+  })();
+
+  // ===== tabs =====
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var views = Array.prototype.slice.call(document.querySelectorAll('.view'));
+  function switchTab(viewId){
+    tabs.forEach(function(t){ t.classList.toggle('on', t.dataset.view === viewId); });
+    views.forEach(function(v){ v.classList.toggle('on', v.id === viewId); });
+  }
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      switchTab(tab.dataset.view);
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  });
+
+  // ===== check off rows (ingredients + steps) =====
+  document.querySelectorAll('ul.ing li, ol.steps li').forEach(function(li){
+    li.addEventListener('click', function(e){
+      if(e.target.closest('button')) return;
+      if(e.target.closest('.timer-row')) return;
+      li.classList.toggle('done');
+    });
+  });
+  var resetAll = document.getElementById('reset');
+  resetAll.addEventListener('click', function(){
+    document.querySelectorAll('ul.ing li.done, ol.steps li.done').forEach(function(el){
+      el.classList.remove('done');
+    });
+  });
+
+  // ===== audio: 4 synthesized options + 1 real kitchen-bell recording =====
+  var audioCtx = null;
+  function ensureAudio(){
+    try{
+      if(!audioCtx){
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if(AC) audioCtx = new AC();
+      }
+      if(audioCtx && audioCtx.state === 'suspended'){ audioCtx.resume(); }
+    }catch(e){}
+    return audioCtx;
+  }
+
+  function tone(ctx, o){
+    var osc = ctx.createOscillator();
+    var g = ctx.createGain();
+    osc.type = o.type || 'sine';
+    osc.frequency.setValueAtTime(o.freq, o.start);
+    if(o.toFreq){ osc.frequency.exponentialRampToValueAtTime(o.toFreq, o.start + o.dur); }
+    var peak = o.gain || 0.2;
+    var attack = o.attack || 0.015;
+    g.gain.setValueAtTime(0.0001, o.start);
+    g.gain.exponentialRampToValueAtTime(peak, o.start + attack);
+    g.gain.exponentialRampToValueAtTime(0.0001, o.start + o.dur);
+    osc.connect(g);
+    g.connect(ctx.destination);
+    activeTones.push(osc);
+    osc.onended = function(){
+      var idx = activeTones.indexOf(osc);
+      if(idx > -1) activeTones.splice(idx, 1);
+    };
+    osc.start(o.start);
+    osc.stop(o.start + o.dur + 0.05);
+  }
+  var activeTones = [];
+  function stopSynth(){
+    activeTones.slice().forEach(function(osc){ try{ osc.stop(); }catch(e){} });
+    activeTones.length = 0;
+  }
+
+  var bellAudio = document.getElementById('bellAudio');
+  var BELL_LEN = 13400;
+
+  function stopBell(){
+    if(!bellAudio) return;
+    try{
+      bellAudio.pause();
+      if(bellAudio.readyState > 0) bellAudio.currentTime = 0;
+    }catch(e){}
+  }
+  function stopAlarmSound(){ stopBell(); stopSynth(); }
+
+  // Unlock the <audio> element inside a user gesture so a later timer finish can play it on phones.
+  function unlockBell(){
+    if(!bellAudio) return;
+    try{
+      bellAudio.muted = true;
+      var p = bellAudio.play();
+      if(p && p.then){
+        p.then(function(){
+          if(bellAudio.muted){
+            try{ bellAudio.pause(); if(bellAudio.readyState > 0) bellAudio.currentTime = 0; }catch(e){}
+            bellAudio.muted = false;
+          }
+        }).catch(function(){ try{ bellAudio.muted = false; }catch(e){} });
+      }else{
+        try{ bellAudio.pause(); bellAudio.currentTime = 0; }catch(e){}
+        bellAudio.muted = false;
+      }
+    }catch(e){ try{ bellAudio.muted = false; }catch(_e){} }
+  }
+
+  var audioPrimed = false;
+  function primeAudio(){
+    if(audioPrimed) return;
+    audioPrimed = true;
+    ensureAudio();
+    unlockBell();
+  }
+  document.addEventListener('pointerdown', primeAudio, {passive:true, once:true});
+  document.addEventListener('touchstart', primeAudio, {passive:true, once:true});
+
+  var SOUNDS = [
+    {
+      id: 'bell', name: 'Kitchen Bell', emoji: '🔔', real: true,
+      desc: 'Real service-bell recording, rung 5 times over 13 seconds.'
+    },
+    {
+      id: 'chime', name: 'Soft Chime', emoji: '🎐',
+      desc: 'Three gentle bell notes that rise at the end — easy on the ears.',
+      play: function(ctx, t){
+        [659.25, 783.99, 1046.5].forEach(function(f, i){
+          tone(ctx, {type:'sine', freq:f, start:t + i * 0.42, dur:0.95, gain:0.2, attack:0.02});
+          tone(ctx, {type:'sine', freq:f * 2, start:t + i * 0.42, dur:0.6, gain:0.05, attack:0.02});
+        });
+      }
+    },
+    {
+      id: 'classic', name: 'Classic Beep', emoji: '📟',
+      desc: 'Three crisp beeps — the alarm-clock standard.',
+      play: function(ctx, t){
+        for(var i = 0; i < 3; i++){
+          tone(ctx, {type:'sine', freq:(i === 2 ? 1046.5 : 880), start:t + i * 0.3, dur:0.22, gain:0.22});
+        }
+      }
+    },
+    {
+      id: 'marimba', name: 'Marimba Pop', emoji: '🎵',
+      desc: 'Four warm wooden pops — friendly and soft, not stressful.',
+      play: function(ctx, t){
+        [523.25, 659.25, 783.99, 1046.5].forEach(function(f, i){
+          tone(ctx, {type:'triangle', freq:f, start:t + i * 0.16, dur:0.5, gain:0.24, attack:0.006});
+        });
+      }
+    },
+    {
+      id: 'wake', name: 'Rising Wake-Up', emoji: '🚀',
+      desc: 'A rising arpeggio that lands on a bright chord.',
+      play: function(ctx, t){
+        [523.25, 659.25, 783.99, 1046.5].forEach(function(f, i){
+          tone(ctx, {type:'triangle', freq:f, start:t + i * 0.12, dur:0.35, gain:0.18});
+        });
+        [523.25, 659.25, 783.99, 1046.5].forEach(function(f){
+          tone(ctx, {type:'sine', freq:f, start:t + 0.62, dur:1.1, gain:0.12, attack:0.02});
+        });
+      }
+    }
+  ];
+
+  var selectedSound = 'bell';
+  try{
+    var saved = localStorage.getItem('sandwichAlarmSoundV2');
+    if(saved && SOUNDS.some(function(s){ return s.id === saved; })) selectedSound = saved;
+  }catch(e){}
+
+  function playSound(id, silentVibrate){
+    var s = SOUNDS.filter(function(x){ return x.id === id; })[0] || SOUNDS[0];
+    if(s.real){
+      stopSynth();
+      if(bellAudio){
+        try{
+          bellAudio.muted = false;
+          if(bellAudio.readyState > 0) bellAudio.currentTime = 0;
+          var pr = bellAudio.play();
+          if(pr && pr.catch) pr.catch(function(){});
+        }catch(e){}
+      }
+    }else{
+      stopBell();
+      stopSynth();
+      var ctx = ensureAudio();
+      if(ctx){
+        try{ s.play(ctx, ctx.currentTime + 0.03); }catch(e){}
+      }
+    }
+    if(!silentVibrate && navigator.vibrate){
+      try{ navigator.vibrate([260, 110, 260, 110, 260]); }catch(e){}
+    }
+  }
+
+  // ----- preview button state inside the DEV panel -----
+  var previewBtn = null, previewTimer = null;
+  function clearPreview(){
+    if(previewTimer){ clearTimeout(previewTimer); previewTimer = null; }
+    if(previewBtn){ previewBtn.classList.remove('playing'); previewBtn.textContent = '▶'; previewBtn = null; }
+  }
+  function previewSound(id, btn){
+    primeAudio();
+    var s = SOUNDS.filter(function(x){ return x.id === id; })[0] || SOUNDS[0];
+    if(previewBtn === btn && btn.classList.contains('playing')){
+      clearPreview();
+      stopAlarmSound();
+      return;
+    }
+    clearPreview();
+    playSound(id, true);
+    previewBtn = btn;
+    btn.classList.add('playing');
+    btn.textContent = '■';
+    previewTimer = setTimeout(function(){
+      if(previewBtn === btn){ previewBtn.classList.remove('playing'); previewBtn.textContent = '▶'; previewBtn = null; }
+      previewTimer = null;
+    }, s.real ? BELL_LEN : 1900);
+  }
+
+  function fmt(sec){
+    sec = Math.max(0, Math.round(sec));
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  // ===== build the big side timer widget from <span class="t-slot"> =====
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var RING_C = 2 * Math.PI * 38;
+
+  document.querySelectorAll('.t-slot').forEach(function(slot){
+    var sec = parseInt(slot.getAttribute('data-sec'), 10) || 60;
+    var label = slot.getAttribute('data-label') || 'Timer';
+
+    var row = document.createElement('div');
+    row.className = 'timer-row idle';
+
+    var top = document.createElement('div');
+    top.className = 'tw-top';
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'timer-btn';
+    btn.setAttribute('data-sec', String(sec));
+    btn.setAttribute('data-label', label);
+
+    var liquid = document.createElement('i');
+    liquid.className = 'tv-liquid';
+
+    var ico = document.createElement('span');
+    ico.className = 'tb-ico';
+    ico.textContent = '⏱';
+    var txt = document.createElement('span');
+    txt.className = 'tb-text';
+    txt.textContent = fmt(sec);
+
+    btn.appendChild(liquid);
+    btn.appendChild(ico);
+    btn.appendChild(txt);
+
+    var ring = document.createElementNS(SVG_NS, 'svg');
+    ring.setAttribute('class', 'tv-ring');
+    ring.setAttribute('viewBox', '0 0 84 84');
+    ring.setAttribute('aria-hidden', 'true');
+    var cBg = document.createElementNS(SVG_NS, 'circle');
+    cBg.setAttribute('class', 'ring-bg');
+    cBg.setAttribute('cx', '42'); cBg.setAttribute('cy', '42'); cBg.setAttribute('r', '38');
+    var cFg = document.createElementNS(SVG_NS, 'circle');
+    cFg.setAttribute('class', 'ring-fg');
+    cFg.setAttribute('cx', '42'); cFg.setAttribute('cy', '42'); cFg.setAttribute('r', '38');
+    ring.appendChild(cBg);
+    ring.appendChild(cFg);
+
+    top.appendChild(btn);
+    top.appendChild(ring);
+
+    var state = document.createElement('span');
+    state.className = 'tstate';
+    state.textContent = 'Start';
+
+    var vis = document.createElement('div');
+    vis.className = 't-vis';
+
+    var bar = document.createElement('div');
+    bar.className = 'tv-bar';
+    var barFill = document.createElement('i');
+    bar.appendChild(barFill);
+
+    var dots = document.createElement('div');
+    dots.className = 'tv-dots';
+    for(var d = 0; d < 10; d++){ dots.appendChild(document.createElement('i')); }
+
+    var hourglass = document.createElement('div');
+    hourglass.className = 'tv-hourglass';
+    hourglass.innerHTML =
+      '<div class="hg">' +
+        '<i class="hg-glass hg-g-top"><b class="hg-sand hg-s-top"></b></i>' +
+        '<i class="hg-glass hg-g-bot"><b class="hg-sand hg-s-bot"></b></i>' +
+        '<i class="hg-neck"></i>' +
+        '<i class="hg-cap hg-cap-top"></i>' +
+        '<i class="hg-cap hg-cap-bot"></i>' +
+      '</div>';
+
+    vis.appendChild(bar);
+    vis.appendChild(dots);
+    vis.appendChild(hourglass);
+
+    var tools = document.createElement('span');
+    tools.className = 'timer-tools';
+    tools.hidden = true;
+    var add = document.createElement('button');
+    add.type = 'button';
+    add.className = 'mini t-add';
+    add.textContent = '+1m';
+    add.setAttribute('aria-label', 'Add 1 minute');
+    var rst = document.createElement('button');
+    rst.type = 'button';
+    rst.className = 'mini t-reset';
+    rst.textContent = '↺';
+    rst.setAttribute('aria-label', 'Reset timer');
+    tools.appendChild(add);
+    tools.appendChild(rst);
+
+    row.appendChild(top);
+    row.appendChild(state);
+    row.appendChild(vis);
+    row.appendChild(tools);
+
+    // taps on the timer widget (and its labels) should never tick off the step
+    row.addEventListener('click', function(e){ e.stopPropagation(); });
+
+    var body = slot.parentNode;
+    body.classList.add('has-timer');
+    body.replaceChild(row, slot);
+  });
+
+  // ===== timers =====
+  var strip = document.getElementById('timerStrip');
+  var metaTheme = document.getElementById('metaTheme');
+  var timers = [];
+  var tickHandle = null;
+
+  document.querySelectorAll('.timer-btn').forEach(function(btn, i){
+    var row = btn.closest('.timer-row');
+    var baseSec = parseInt(btn.getAttribute('data-sec'), 10) || 60;
+    var t = {
+      id: 'tm' + i,
+      label: btn.getAttribute('data-label') || 'Timer',
+      base: baseSec,
+      total: baseSec,
+      remaining: baseSec,
+      endAt: 0,
+      status: 'idle',
+      btn: btn,
+      row: row,
+      ico: btn.querySelector('.tb-ico'),
+      text: btn.querySelector('.tb-text'),
+      state: row ? row.querySelector('.tstate') : null,
+      tools: row ? row.querySelector('.timer-tools') : null,
+      addBtn: row ? row.querySelector('.t-add') : null,
+      resetBtn: row ? row.querySelector('.t-reset') : null,
+      barFill: row ? row.querySelector('.tv-bar i') : null,
+      dots: row ? Array.prototype.slice.call(row.querySelectorAll('.tv-dots i')) : [],
+      hgTop: row ? row.querySelector('.hg-s-top') : null,
+      hgBot: row ? row.querySelector('.hg-s-bot') : null,
+      ringFg: row ? row.querySelector('.ring-fg') : null,
+      liquid: btn.querySelector('.tv-liquid'),
+      li: btn.closest('li'),
+      view: btn.closest('.view'),
+      chip: null
+    };
+    timers.push(t);
+
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      ensureAudio();
+      primeAudio();
+      if(t.status === 'idle'){
+        t.remaining = t.total;
+        t.endAt = Date.now() + t.total * 1000;
+        t.status = 'running';
+      } else if(t.status === 'running'){
+        t.remaining = Math.max(1, Math.ceil((t.endAt - Date.now()) / 1000));
+        t.endAt = 0;
+        t.status = 'paused';
+      } else if(t.status === 'paused'){
+        t.endAt = Date.now() + t.remaining * 1000;
+        t.status = 'running';
+      } else if(t.status === 'done'){
+        resetTimer(t);
+        return;
+      }
+      updateTimerUI(t);
+      renderDock();
+      ensureTick();
+    });
+
+    if(t.addBtn){
+      t.addBtn.addEventListener('click', function(e){
+        e.stopPropagation();
+        if(t.status === 'running'){
+          t.total += 60;
+          t.remaining += 60;
+          t.endAt += 60000;
+        } else if(t.status === 'paused'){
+          t.total += 60;
+          t.remaining += 60;
+        } else {
+          return;
+        }
+        updateTimerUI(t);
+        renderDock();
+      });
+    }
+    if(t.resetBtn){
+      t.resetBtn.addEventListener('click', function(e){
+        e.stopPropagation();
+        resetTimer(t);
+      });
+    }
+  });
+
+  function updateTimerUI(t){
+    var active = (t.status === 'running' || t.status === 'paused');
+    var pct = 0;
+    if(t.status === 'idle') pct = 100;
+    else if(t.status === 'done') pct = 0;
+    else pct = Math.max(0, Math.min(100, (t.remaining / t.total) * 100));
+
+    if(t.row) t.row.className = 'timer-row ' + t.status;
+    if(t.btn) t.btn.className = 'timer-btn ' + t.status;
+
+    if(t.barFill) t.barFill.style.width = pct + '%';
+
+    if(t.dots && t.dots.length){
+      var onCount = Math.ceil(pct / 10 - 0.0001);
+      for(var k = 0; k < t.dots.length; k++){
+        t.dots[k].classList.toggle('on', k < onCount);
+      }
+    }
+
+    if(t.ringFg){
+      t.ringFg.style.strokeDasharray = RING_C + ' ' + RING_C;
+      t.ringFg.style.strokeDashoffset = (RING_C * (1 - pct / 100)).toFixed(2);
+    }
+
+    if(t.liquid) t.liquid.style.height = pct + '%';
+
+    if(t.hgTop) t.hgTop.style.height = pct + '%';
+    if(t.hgBot) t.hgBot.style.height = (100 - pct) + '%';
+
+    if(t.status === 'idle'){
+      t.ico.textContent = '⏱';
+      t.text.textContent = fmt(t.total);
+      if(t.state) t.state.textContent = 'Start';
+      t.btn.setAttribute('aria-label', 'Start ' + fmt(t.total) + ' timer');
+      if(t.tools) t.tools.hidden = true;
+    } else if(t.status === 'running'){
+      t.ico.textContent = '⏱';
+      t.text.textContent = fmt(t.remaining);
+      if(t.state) t.state.textContent = 'Pause';
+      t.btn.setAttribute('aria-label', fmt(t.remaining) + ' left, tap to pause');
+      if(t.tools){ t.tools.hidden = false; if(t.addBtn) t.addBtn.disabled = false; }
+    } else if(t.status === 'paused'){
+      t.ico.textContent = '⏸';
+      t.text.textContent = fmt(t.remaining);
+      if(t.state) t.state.textContent = 'Resume';
+      t.btn.setAttribute('aria-label', fmt(t.remaining) + ' paused, tap to resume');
+      if(t.tools){ t.tools.hidden = false; if(t.addBtn) t.addBtn.disabled = false; }
+    } else if(t.status === 'done'){
+      t.ico.textContent = '🔔';
+      t.text.textContent = '0:00';
+      if(t.state) t.state.textContent = "Time's up";
+      t.btn.setAttribute('aria-label', "Time's up, tap to dismiss");
+      if(t.tools){ t.tools.hidden = false; if(t.addBtn) t.addBtn.disabled = true; }
+    }
+
+    if(t.chip){
+      t.chip.className = 'tchip ' + t.status;
+      var cico = t.chip.querySelector('.tc-ico');
+      var val = t.chip.querySelector('b');
+      if(t.status === 'done'){
+        cico.textContent = '🔔';
+        val.textContent = "Time's up!";
+      } else {
+        cico.textContent = t.status === 'paused' ? '⏸' : '⏱';
+        val.textContent = fmt(t.remaining);
+      }
+    }
+  }
+
+  // the whole page changes colour whenever at least one timer is active / paused / waiting
+  function syncPageTimerState(){
+    var any = timers.some(function(t){ return t.status !== 'idle'; });
+    var running = timers.some(function(t){ return t.status === 'running'; });
+    document.body.classList.toggle('timer-active', any);
+    if(metaTheme){
+      var tc = (selectedTvis === 'liquid') ? currentLiquidColor() : null;
+      metaTheme.setAttribute('content', any ? (tc ? tc.deep : '#2F6B4F') : '#FBF7F2');
+    }
+  }
+
+  function renderDock(){
+    var active = timers.filter(function(t){ return t.status !== 'idle'; });
+    timers.forEach(function(t){ t.chip = null; });
+    strip.innerHTML = '';
+    if(!active.length){
+      strip.hidden = true;
+      syncPageTimerState();
+      return;
+    }
+    strip.hidden = false;
+    active.forEach(function(t){
+      var c = document.createElement('button');
+      c.type = 'button';
+      c.className = 'tchip ' + t.status;
+      c.innerHTML = '<span class="dot"></span><span class="tc-ico">' +
+        (t.status === 'done' ? '🔔' : (t.status === 'paused' ? '⏸' : '⏱')) +
+        '</span><span class="tc-lab">' + t.label + '</span><b>' +
+        (t.status === 'done' ? "Time's up!" : fmt(t.remaining)) + '</b>';
+      c.addEventListener('click', function(){
+        if(t.status === 'done'){ resetTimer(t); return; }
+        jumpTo(t);
+      });
+      t.chip = c;
+      strip.appendChild(c);
+    });
+    syncPageTimerState();
+  }
+
+  function jumpTo(t){
+    switchTab(t.view.id);
+    setTimeout(function(){
+      if(t.li && t.li.scrollIntoView){
+        t.li.scrollIntoView({behavior:'smooth', block:'center'});
+      }
+      if(t.li){
+        t.li.classList.add('flash');
+        setTimeout(function(){ t.li.classList.remove('flash'); }, 1600);
+      }
+    }, 60);
+  }
+
+  function ensureTick(){
+    if(tickHandle) return;
+    tickHandle = setInterval(tick, 200);
+  }
+
+  function tick(){
+    timers.forEach(function(t){
+      if(t.status !== 'running') return;
+      var rem = Math.ceil((t.endAt - Date.now()) / 1000);
+      if(rem <= 0){
+        finishTimer(t);
+      } else if(rem !== t.remaining){
+        t.remaining = rem;
+        updateTimerUI(t);
+      }
+    });
+    if(!timers.some(function(t){ return t.status === 'running'; })){
+      clearInterval(tickHandle);
+      tickHandle = null;
+    }
+  }
+
+  function finishTimer(t){
+    t.status = 'done';
+    t.remaining = 0;
+    updateTimerUI(t);
+    renderDock();
+    playSound(selectedSound);
+  }
+
+  function resetTimer(t){
+    if(t.status === 'done') stopAlarmSound();
+    t.status = 'idle';
+    t.total = t.base;
+    t.remaining = t.total;
+    t.endAt = 0;
+    updateTimerUI(t);
+    renderDock();
+  }
+
+  // Tap anywhere on the page to silence a ringing alarm and clear every "Time's up" timer.
+  function silenceAndDismiss(exceptTimer){
+    stopAlarmSound();
+    var changed = false;
+    timers.forEach(function(t){
+      if(t.status === 'done' && t !== exceptTimer){
+        t.status = 'idle';
+        t.total = t.base;
+        t.remaining = t.total;
+        t.endAt = 0;
+        updateTimerUI(t);
+        changed = true;
+      }
+    });
+    if(changed) renderDock();
+  }
+  function handleAlarmTap(e){
+    if(!timers.some(function(t){ return t.status === 'done'; })) return;
+    var btn = (e.target && e.target.closest) ? e.target.closest('.timer-row.done .timer-btn') : null;
+    var own = btn ? timers.filter(function(t){ return t.btn === btn; })[0] : null;
+    if(own){
+      // Silence right away, but let the button's own click handler reset it so it cannot restart.
+      silenceAndDismiss(own);
+      return;
+    }
+    silenceAndDismiss(null);
+  }
+  if(window.PointerEvent){
+    document.addEventListener('pointerdown', handleAlarmTap, true);
+  }else{
+    document.addEventListener('touchstart', handleAlarmTap, {capture:true, passive:true});
+    document.addEventListener('mousedown', handleAlarmTap, true);
+  }
+
+  // ===== keep the screen awake (Screen Wake Lock API) =====
+  var wakeLock = null, wakePending = false;
+  function setWakeStatus(){
+    var el = document.getElementById('wakeStatus');
+    var btn = document.getElementById('wakeBtn');
+    if(!el) return;
+    if(!('wakeLock' in navigator)){
+      el.textContent = 'Not supported by this browser';
+      el.className = 'dev-status';
+      if(btn) btn.hidden = true;
+      return;
+    }
+    if(btn) btn.hidden = false;
+    if(wakeLock && !wakeLock.released){
+      el.textContent = 'ON — screen will stay awake';
+      el.className = 'dev-status on';
+      if(btn) btn.textContent = 'Active';
+    }else{
+      el.textContent = 'OFF — tap the page or “Keep awake”';
+      el.className = 'dev-status';
+      if(btn) btn.textContent = 'Keep awake';
+    }
+  }
+  function requestWakeLock(){
+    if(!('wakeLock' in navigator)){ setWakeStatus(); return; }
+    if(wakeLock && !wakeLock.released){ setWakeStatus(); return; }
+    if(wakePending) return;
+    if(document.visibilityState !== 'visible') return;
+    wakePending = true;
+    try{
+      navigator.wakeLock.request('screen').then(function(lock){
+        wakePending = false;
+        wakeLock = lock;
+        setWakeStatus();
+        lock.addEventListener('release', function(){
+          if(wakeLock === lock) wakeLock = null;
+          setWakeStatus();
+        });
+      }).catch(function(){
+        wakePending = false;
+        setWakeStatus();
+      });
+    }catch(e){
+      wakePending = false;
+      setWakeStatus();
+    }
+  }
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState === 'visible') requestWakeLock();
+  });
+  ['pointerdown','touchstart','click'].forEach(function(evt){
+    document.addEventListener(evt, function(){ requestWakeLock(); }, {passive:true});
+  });
+
+  // ===== DEV bubble: sound picker, font picker, timer-visual picker, wake-lock status =====
+  var devFab = document.getElementById('devFab');
+  var devPanel = document.getElementById('devPanel');
+  function toggleDev(open){
+    devPanel.hidden = !open;
+    devFab.classList.toggle('open', open);
+    devFab.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  devFab.addEventListener('click', function(e){
+    e.stopPropagation();
+    toggleDev(devPanel.hidden);
+  });
+  document.getElementById('devClose').addEventListener('click', function(){ toggleDev(false); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && !devPanel.hidden) toggleDev(false);
+  });
+  var wakeBtnEl = document.getElementById('wakeBtn');
+  if(wakeBtnEl){
+    wakeBtnEl.addEventListener('click', function(){
+      requestWakeLock();
+      setWakeStatus();
+    });
+  }
+
+  // ----- alarm sound picker (moved out of the recipe UI into DEV tools) -----
+  var soundWrap = document.getElementById('devSounds');
+  var soundItems = [];
+  SOUNDS.forEach(function(s){
+    var item = document.createElement('div');
+    item.className = 'dev-sound';
+    item.dataset.id = s.id;
+    item.innerHTML = '<span class="dev-s-emo">' + s.emoji + '</span>' +
+      '<span class="dev-s-info"><b>' + s.name + '</b><small>' + s.desc + '</small></span>' +
+      '<button class="dev-play" type="button" aria-label="Preview ' + s.name + '">▶</button>' +
+      '<button class="dev-use" type="button">Use</button>';
+    soundWrap.appendChild(item);
+    soundItems.push(item);
+
+    var playBtn = item.querySelector('.dev-play');
+    var useBtn = item.querySelector('.dev-use');
+
+    playBtn.addEventListener('click', function(e){
+      e.stopPropagation();
+      previewSound(s.id, playBtn);
+    });
+    useBtn.addEventListener('click', function(e){
+      e.stopPropagation();
+      selectedSound = s.id;
+      try{ localStorage.setItem('sandwichAlarmSoundV2', s.id); }catch(e2){}
+      syncSoundUI();
+    });
+  });
+  function syncSoundUI(){
+    soundItems.forEach(function(it){
+      var on = it.dataset.id === selectedSound;
+      it.classList.toggle('on', on);
+      var use = it.querySelector('.dev-use');
+      use.classList.toggle('on', on);
+      use.textContent = on ? 'Using ✓' : 'Use';
+      if(!on){
+        var pb = it.querySelector('.dev-play');
+        if(pb && pb.classList.contains('playing') && previewBtn === pb) clearPreview();
+      }
+    });
+  }
+
+  // ----- font picker (5 readable options; applied live, saved on this device) -----
+  var FONTS = [
+    {id:'atkinson', name:'Atkinson Hyperlegible', stack:"'Atkinson Hyperlegible', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif"},
+    {id:'lexend', name:'Lexend', stack:"'Lexend', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif"},
+    {id:'nunito', name:'Nunito Sans', stack:"'Nunito Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif"},
+    {id:'source', name:'Source Sans 3', stack:"'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif"},
+    {id:'plex', name:'IBM Plex Sans', stack:"'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif"}
+  ];
+  var selectedFont = 'lexend';
+  try{
+    var sf = localStorage.getItem('sandwichFontV2');
+    if(sf && FONTS.some(function(f){ return f.id === sf; })) selectedFont = sf;
+  }catch(e){}
+  var fontWrap = document.getElementById('devFonts');
+  var fontBtns = [];
+  FONTS.forEach(function(f){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'dev-opt dev-font';
+    b.dataset.id = f.id;
+    b.style.fontFamily = f.stack;
+    b.textContent = f.name;
+    b.addEventListener('click', function(){
+      selectedFont = f.id;
+      try{ localStorage.setItem('sandwichFontV2', f.id); }catch(e2){}
+      applyFont();
+    });
+    fontWrap.appendChild(b);
+    fontBtns.push(b);
+  });
+  function applyFont(){
+    var f = FONTS.filter(function(x){ return x.id === selectedFont; })[0] || FONTS[0];
+    document.documentElement.style.setProperty('--font-body', f.stack);
+    fontBtns.forEach(function(b){
+      b.classList.toggle('on', b.dataset.id === selectedFont);
+      b.setAttribute('aria-pressed', b.dataset.id === selectedFont ? 'true' : 'false');
+    });
+  }
+
+  // ----- text size slider (100%–150%, live, saved on this device) -----
+  var TEXT_DEFAULT = 115;
+  var textPct = TEXT_DEFAULT;
+  try{
+    var sts = parseInt(localStorage.getItem('sandwichTextScale'), 10);
+    if(sts >= 100 && sts <= 150) textPct = sts;
+  }catch(e){}
+  var textRange = document.getElementById('textSizeRange');
+  var textVal = document.getElementById('textSizeVal');
+  function applyTextScale(){
+    document.documentElement.style.setProperty('--ts', String(textPct / 100));
+    if(textVal) textVal.textContent = textPct + '% · ' + (17 * textPct / 100).toFixed(1) + 'px';
+    if(textRange) textRange.value = String(textPct);
+  }
+  if(textRange){
+    textRange.addEventListener('input', function(){
+      textPct = parseInt(textRange.value, 10) || TEXT_DEFAULT;
+      try{ localStorage.setItem('sandwichTextScale', String(textPct)); }catch(e2){}
+      applyTextScale();
+    });
+  }
+
+  // ----- timer countdown visual picker (5 styles) -----
+  var TVIS = [
+    {id:'ring', label:'Ring', icon:'◯'},
+    {id:'bar', label:'Bar', icon:'▬'},
+    {id:'hourglass', label:'Hourglass', icon:'⏳'},
+    {id:'dots', label:'Dots', icon:'•••'},
+    {id:'liquid', label:'Liquid', icon:'🫗'}
+  ];
+  var selectedTvis = 'liquid';
+  try{
+    var sv = localStorage.getItem('sandwichTimerVisualV2');
+    if(sv && TVIS.some(function(x){ return x.id === sv; })) selectedTvis = sv;
+  }catch(e){}
+  var tvisWrap = document.getElementById('devTvis');
+  var tvisBtns = [];
+  TVIS.forEach(function(v){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'dev-opt';
+    b.dataset.id = v.id;
+    b.textContent = v.icon + ' ' + v.label;
+    b.addEventListener('click', function(){
+      selectedTvis = v.id;
+      try{ localStorage.setItem('sandwichTimerVisualV2', v.id); }catch(e2){}
+      applyTvis();
+    });
+    tvisWrap.appendChild(b);
+    tvisBtns.push(b);
+  });
+  function applyTvis(){
+    document.body.dataset.tvis = selectedTvis;
+    tvisBtns.forEach(function(b){
+      b.classList.toggle('on', b.dataset.id === selectedTvis);
+      b.setAttribute('aria-pressed', b.dataset.id === selectedTvis ? 'true' : 'false');
+    });
+    applyTimerTheme();
+  }
+
+  // ----- liquid countdown colour picker (6 palettes) -----
+  var LIQUID_COLORS = [
+    {id:'ocean',  name:'Ocean Blue',   deep:'#2E5E8C', idle:'rgba(46,94,140,.20)',  tint:'rgba(255,255,255,.26)', shadow:'rgba(46,94,140,.32)',  pulse:'rgba(46,94,140,.22)',
+     bg:'#E3EEF8', rgb:'227,238,248', grad:'#C9DFF3', hbd:'#C2D8EC', card:'#FCFDFF', cardBd:'#D3E1EF', tab:'#F4F9FE', tabBd:'#CCDDEE', tips:'#DCECF9', tipsBd:'#C3DAEE', heroBd:'#C8DCEE', reset:'#F6FAFE', resetBd:'#CCDDEE', chip:'#E3EEF8', chipInk:'#234C72', chipBd:'#C6DBEE', frame:'rgba(46,94,140,.55)'},
+    {id:'sky',    name:'Sky Teal',     deep:'#1F7A78', idle:'rgba(31,122,120,.20)', tint:'rgba(255,255,255,.26)', shadow:'rgba(31,122,120,.30)', pulse:'rgba(31,122,120,.22)',
+     bg:'#E0F2F0', rgb:'224,242,240', grad:'#C3E6E2', hbd:'#BFDDD9', card:'#FCFEFE', cardBd:'#D0E5E2', tab:'#F3FBFA', tabBd:'#C8E0DD', tips:'#DAF0ED', tipsBd:'#BFDFDB', heroBd:'#C4DFDC', reset:'#F5FCFB', resetBd:'#C8E0DD', chip:'#E0F2F0', chipInk:'#175C5A', chipBd:'#C2DFDC', frame:'rgba(31,122,120,.55)'},
+    {id:'matcha', name:'Matcha Green', deep:'#2F6B4F', idle:'rgba(47,107,79,.20)',  tint:'rgba(255,255,255,.24)', shadow:'rgba(47,107,79,.30)',  pulse:'rgba(47,107,79,.20)',
+     bg:'#E1EFE7', rgb:'225,239,231', grad:'#CBE3D6', hbd:'#C3DACB', card:'#FDFEFC', cardBd:'#D2E3D6', tab:'#F5FAF6', tabBd:'#CFE0D3', tips:'#DFEEE3', tipsBd:'#C6DCCD', heroBd:'#C9DDCE', reset:'#F7FBF8', resetBd:'#CFE0D3', chip:'#EAF2EC', chipInk:'#275C43', chipBd:'#CFE0D3', frame:'rgba(47,107,79,.55)'},
+    {id:'tomato', name:'Tomato Red',   deep:'#B5432C', idle:'rgba(181,67,44,.18)',  tint:'rgba(255,255,255,.26)', shadow:'rgba(181,67,44,.30)',  pulse:'rgba(181,67,44,.22)',
+     bg:'#FBEAE4', rgb:'251,234,228', grad:'#F7D4C9', hbd:'#EFCFC5', card:'#FFFDFC', cardBd:'#F0D9D1', tab:'#FEF5F2', tabBd:'#EFD2C9', tips:'#FAE2DA', tipsBd:'#EFCEC3', heroBd:'#EED3CA', reset:'#FFF8F6', resetBd:'#EFD2C9', chip:'#FBEAE4', chipInk:'#8E3320', chipBd:'#EFD0C6', frame:'rgba(181,67,44,.55)'},
+    {id:'honey',  name:'Honey Amber',  deep:'#A5691A', idle:'rgba(165,105,26,.20)', tint:'rgba(255,255,255,.28)', shadow:'rgba(165,105,26,.30)', pulse:'rgba(165,105,26,.22)',
+     bg:'#FBF1DE', rgb:'251,241,222', grad:'#F5E0BB', hbd:'#EAD7B2', card:'#FFFDF9', cardBd:'#EDE0C7', tab:'#FEF9EF', tabBd:'#EBDAB9', tips:'#F8EACD', tipsBd:'#EBD8B0', heroBd:'#EAD9B9', reset:'#FFFBF4', resetBd:'#EBDAB9', chip:'#F5E6C8', chipInk:'#7E4F0E', chipBd:'#E7D0A2', frame:'rgba(165,105,26,.55)'},
+    {id:'grape',  name:'Grape Purple', deep:'#6B4A8E', idle:'rgba(107,74,142,.18)', tint:'rgba(255,255,255,.26)', shadow:'rgba(107,74,142,.30)', pulse:'rgba(107,74,142,.22)',
+     bg:'#F0E9F8', rgb:'240,233,248', grad:'#DFD1EF', hbd:'#D9CCE8', card:'#FEFCFF', cardBd:'#E3D7EF', tab:'#F8F4FD', tabBd:'#DCD0EA', tips:'#E9DFF6', tipsBd:'#D6C7E7', heroBd:'#D8CBEA', reset:'#FAF7FE', resetBd:'#DCD0EA', chip:'#F0E9F8', chipInk:'#56397A', chipBd:'#D7CAE7', frame:'rgba(107,74,142,.55)'}
+  ];
+  function currentLiquidColor(){
+    return LIQUID_COLORS.filter(function(x){ return x.id === selectedLqc; })[0] || LIQUID_COLORS[0];
+  }
+  // The whole "timer mode" page tint follows the liquid colour when Liquid is the active visual;
+  // for the other (green) countdown visuals it falls back to the Matcha green page tint.
+  function applyTimerTheme(){
+    var c = currentLiquidColor();
+    if(selectedTvis !== 'liquid'){
+      c = LIQUID_COLORS.filter(function(x){ return x.id === 'matcha'; })[0] || c;
+    }
+    var st = document.body.style;
+    st.setProperty('--tm-bg', c.bg);
+    st.setProperty('--tm-rgb', c.rgb);
+    st.setProperty('--tm-grad', c.grad);
+    st.setProperty('--tm-hbd', c.hbd);
+    st.setProperty('--tm-card', c.card);
+    st.setProperty('--tm-card-bd', c.cardBd);
+    st.setProperty('--tm-tab', c.tab);
+    st.setProperty('--tm-tab-bd', c.tabBd);
+    st.setProperty('--tm-tips', c.tips);
+    st.setProperty('--tm-tips-bd', c.tipsBd);
+    st.setProperty('--tm-hero-bd', c.heroBd);
+    st.setProperty('--tm-reset', c.reset);
+    st.setProperty('--tm-reset-bd', c.resetBd);
+    st.setProperty('--tm-chip', c.chip);
+    st.setProperty('--tm-chip-ink', c.chipInk);
+    st.setProperty('--tm-chip-bd', c.chipBd);
+    st.setProperty('--tm-frame', c.frame);
+    st.setProperty('--tm-deep', c.deep);
+    syncPageTimerState();
+  }
+  var selectedLqc = 'ocean';
+  try{
+    var slc = localStorage.getItem('sandwichLiquidColor');
+    if(slc && LIQUID_COLORS.some(function(c){ return c.id === slc; })) selectedLqc = slc;
+  }catch(e){}
+  var lqcWrap = document.getElementById('devLiquidColors');
+  var lqcBtns = [];
+  LIQUID_COLORS.forEach(function(c){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'lc-opt';
+    b.dataset.id = c.id;
+    b.style.setProperty('--deep', c.deep);
+    b.style.setProperty('--tint', c.tint);
+    b.style.setProperty('--shadow', c.shadow);
+    b.innerHTML = '<span class="lc-ball" aria-hidden="true"></span><span>' + c.name + '</span>';
+    b.addEventListener('click', function(){
+      selectedLqc = c.id;
+      try{ localStorage.setItem('sandwichLiquidColor', c.id); }catch(e2){}
+      applyLiquidColor();
+    });
+    lqcWrap.appendChild(b);
+    lqcBtns.push(b);
+  });
+  function applyLiquidColor(){
+    var c = LIQUID_COLORS.filter(function(x){ return x.id === selectedLqc; })[0] || LIQUID_COLORS[0];
+    var st = document.body.style;
+    st.setProperty('--lq-deep', c.deep);
+    st.setProperty('--lq-idle', c.idle);
+    st.setProperty('--lq-tint', c.tint);
+    st.setProperty('--lq-shadow', c.shadow);
+    st.setProperty('--lq-pulse', c.pulse);
+    lqcBtns.forEach(function(b){
+      var on = b.dataset.id === c.id;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    applyTimerTheme();
+  }
+
+  // ===== build-your-own chips =====
+  var chips = document.querySelectorAll('.chip');
+  var buildOut = document.getElementById('buildOut');
+  var buildEmpty = document.getElementById('buildEmpty');
+  var buildOrder = document.getElementById('buildOrder');
+
+  function renderBuild(){
+    var picked = {};
+    chips.forEach(function(c){
+      if(!c.classList.contains('on')) return;
+      var cat = c.dataset.cat;
+      if(!picked[cat]) picked[cat] = [];
+      picked[cat].push(c.dataset.item);
+    });
+    var keys = Object.keys(picked);
+    if(!keys.length){
+      buildOut.hidden = true;
+      buildOut.innerHTML = '';
+      buildEmpty.hidden = false;
+      buildOrder.hidden = true;
+      return;
+    }
+    buildEmpty.hidden = true;
+    buildOut.hidden = false;
+    buildOrder.hidden = false;
+    var order = ['Bread', 'Protein', 'Cheese', 'Vegetables', 'Sauce'];
+    var html = '';
+    order.forEach(function(k){
+      if(picked[k]){
+        html += '<div class="k">' + k + '</div><div class="v">' + picked[k].join(', ') + '</div>';
+      }
+    });
+    buildOut.innerHTML = html;
+  }
+
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      c.classList.toggle('on');
+      renderBuild();
+    });
+  });
+
+  document.getElementById('resetChips').addEventListener('click', function(){
+    chips.forEach(function(c){ c.classList.remove('on'); });
+    renderBuild();
+  });
+
+  // ===== init =====
+  applyTextScale();
+  applyFont();
+  applyTvis();
+  applyLiquidColor();
+  syncSoundUI();
+  renderBuild();
+  timers.forEach(updateTimerUI);
+  syncPageTimerState();
+  setWakeStatus();
+  requestWakeLock();
+})();
+</script>
+</body>
+</html>
