@@ -23,13 +23,16 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p my-little-world/fangyan-baodian my-little-world/shots
-          curl -fsSL --retry 3 --max-time 180 -o my-little-world/fangyan-baodian/index.html "https://aka.doubaocdn.com/s/20Y02Rx0hb"
+          curl -fsSL --retry 3 --max-time 180 -o my-little-world/fangyan-baodian/index.html "https://aka.doubaocdn.com/s/aFyICGGBBQ"
           curl -fsSL --retry 3 --max-time 180 -o my-little-world/shots/fangyan-baodian.jpg "https://aka.doubaocdn.com/s/6cKWhefFPc"
           test "$(wc -c < my-little-world/fangyan-baodian/index.html)" -gt 2000000
           test "$(wc -c < my-little-world/shots/fangyan-baodian.jpg)" -gt 50000
           grep -q "方言开口宝典" my-little-world/fangyan-baodian/index.html
           grep -q "标准巴黎音" my-little-world/fangyan-baodian/index.html
           grep -q "vowelMapMobile" my-little-world/fangyan-baodian/index.html
+          grep -q "降阶（词内下降点）" my-little-world/fangyan-baodian/index.html
+          grep -q "toneMarks" my-little-world/fangyan-baodian/index.html
+          grep -q "上标小 β" my-little-world/fangyan-baodian/index.html
           python3 - <<'PY'
           from pathlib import Path
           import re
@@ -57,5 +60,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add my-little-world/fangyan-baodian/index.html my-little-world/shots/fangyan-baodian.jpg my-little-world/index.html
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
-          git commit -m "feat(my-little-world): sync 方言开口宝典 update (11 pages, French added)"
+          git commit -m "feat(my-little-world): sync 方言开口宝典 IPA symbol audit update"
           git push
