@@ -19,18 +19,37 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch page, thumbnail, and card injector
+      - name: Fetch updated page and thumbnail
         run: |
           set -euo pipefail
           mkdir -p my-little-world/fangyan-baodian my-little-world/shots
-          curl -fsSL --retry 3 --max-time 180 -o my-little-world/fangyan-baodian/index.html "https://aka.doubaocdn.com/s/5koKXsmYh1"
-          curl -fsSL --retry 3 --max-time 180 -o my-little-world/shots/fangyan-baodian.jpg "https://aka.doubaocdn.com/s/WoW5ISvKDW"
-          curl -fsSL --retry 3 --max-time 60 -o /tmp/inject_fangyan_card.py "https://aka.doubaocdn.com/s/a8WYLXIbBo"
-          test "$(wc -c < my-little-world/fangyan-baodian/index.html)" -gt 1000000
+          curl -fsSL --retry 3 --max-time 180 -o my-little-world/fangyan-baodian/index.html "https://aka.doubaocdn.com/s/20Y02Rx0hb"
+          curl -fsSL --retry 3 --max-time 180 -o my-little-world/shots/fangyan-baodian.jpg "https://aka.doubaocdn.com/s/6cKWhefFPc"
+          test "$(wc -c < my-little-world/fangyan-baodian/index.html)" -gt 2000000
           test "$(wc -c < my-little-world/shots/fangyan-baodian.jpg)" -gt 50000
           grep -q "方言开口宝典" my-little-world/fangyan-baodian/index.html
+          grep -q "标准巴黎音" my-little-world/fangyan-baodian/index.html
           grep -q "vowelMapMobile" my-little-world/fangyan-baodian/index.html
-          python3 /tmp/inject_fangyan_card.py
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p = Path('my-little-world/index.html')
+          s = p.read_text(encoding='utf-8')
+          anchor = 'my-little-world/fangyan-baodian/'
+          idx = s.index(anchor)
+          start = s.rfind('<article', 0, idx)
+          end = s.find('</article>', idx) + len('</article>')
+          assert start != -1 and end != -1
+          card = s[start:end]
+          desc = '从普通话、英语、西班牙语、法语、日语到合肥、北京、四川、粤语、潮汕，11 个页面全站严式 IPA 标音：声调、变调、正音词表、跨语言词尾对应与十句练习。'
+          detail = '11 个页面 · 全站严式 IPA'
+          card2, n1 = re.subn(r'<p class="desc">.*?</p>', f'<p class="desc">{desc}</p>', card, count=1, flags=re.S)
+          card2, n2 = re.subn(r'<span class="detail">.*?</span>', f'<span class="detail">{detail}</span>', card2, count=1, flags=re.S)
+          assert n1 == 1 and n2 == 1, (n1, n2)
+          s = s[:start] + card2 + s[end:]
+          p.write_text(s, encoding='utf-8')
+          print('portal card updated')
+          PY
           ls -lh my-little-world/fangyan-baodian/index.html my-little-world/shots/fangyan-baodian.jpg my-little-world/index.html
       - name: Commit page, thumbnail, and portal card
         run: |
@@ -38,5 +57,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add my-little-world/fangyan-baodian/index.html my-little-world/shots/fangyan-baodian.jpg my-little-world/index.html
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
-          git commit -m "feat(my-little-world): sync 方言开口宝典 update"
+          git commit -m "feat(my-little-world): sync 方言开口宝典 update (11 pages, French added)"
           git push
