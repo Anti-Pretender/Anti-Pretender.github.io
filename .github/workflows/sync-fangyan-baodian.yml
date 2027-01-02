@@ -23,8 +23,8 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p my-little-world/fangyan-baodian my-little-world/shots
-          curl -fsSL --retry 3 --max-time 180 -o my-little-world/fangyan-baodian/index.html "https://aka.doubaocdn.com/s/aFyICGGBBQ"
-          curl -fsSL --retry 3 --max-time 180 -o my-little-world/shots/fangyan-baodian.jpg "https://aka.doubaocdn.com/s/6cKWhefFPc"
+          curl -fsSL --http1.1 --retry 5 --retry-all-errors --retry-delay 3 --connect-timeout 30 --max-time 180 -A 'Mozilla/5.0' -o my-little-world/fangyan-baodian/index.html "https://aka.doubaocdn.com/s/aFyICGGBBQ" || wget -q --tries=5 --timeout=180 -U 'Mozilla/5.0' -O my-little-world/fangyan-baodian/index.html "https://aka.doubaocdn.com/s/aFyICGGBBQ"
+          curl -fsSL --http1.1 --retry 5 --retry-all-errors --retry-delay 3 --connect-timeout 30 --max-time 180 -A 'Mozilla/5.0' -o my-little-world/shots/fangyan-baodian.jpg "https://aka.doubaocdn.com/s/6cKWhefFPc" || wget -q --tries=5 --timeout=180 -U 'Mozilla/5.0' -O my-little-world/shots/fangyan-baodian.jpg "https://aka.doubaocdn.com/s/6cKWhefFPc"
           test "$(wc -c < my-little-world/fangyan-baodian/index.html)" -gt 2000000
           test "$(wc -c < my-little-world/shots/fangyan-baodian.jpg)" -gt 50000
           grep -q "方言开口宝典" my-little-world/fangyan-baodian/index.html
